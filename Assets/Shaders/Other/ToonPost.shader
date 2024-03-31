@@ -2,15 +2,15 @@ Shader "Hidden/LcL/ToonPost"
 {
     HLSLINCLUDE
     #pragma exclude_renderers gles
-    #pragma multi_compile_local_fragment _ _DISTORTION
-    #pragma multi_compile_local_fragment _ _CHROMATIC_ABERRATION
-    #pragma multi_compile_local_fragment _ _BLOOM_LQ _BLOOM_HQ _BLOOM_LQ_DIRT _BLOOM_HQ_DIRT
-    #pragma multi_compile_local_fragment _ _HDR_GRADING _TONEMAP_ACES _TONEMAP_NEUTRAL
-    #pragma multi_compile_local_fragment _ _FILM_GRAIN
-    #pragma multi_compile_local_fragment _ _DITHERING
-    #pragma multi_compile_local_fragment _ _GAMMA_20 _LINEAR_TO_SRGB_CONVERSION
-    #pragma multi_compile_local_fragment _ _USE_FAST_SRGB_LINEAR_CONVERSION
-    #pragma multi_compile _ _USE_DRAW_PROCEDURAL
+    // #pragma multi_compile_local_fragment _ _DISTORTION
+    // #pragma multi_compile_local_fragment _ _CHROMATIC_ABERRATION
+    // #pragma multi_compile_local_fragment _ _BLOOM_LQ _BLOOM_HQ _BLOOM_LQ_DIRT _BLOOM_HQ_DIRT
+    // #pragma multi_compile_local_fragment _ _HDR_GRADING _TONEMAP_ACES _TONEMAP_NEUTRAL
+    // #pragma multi_compile_local_fragment _ _FILM_GRAIN
+    // #pragma multi_compile_local_fragment _ _DITHERING
+    // #pragma multi_compile_local_fragment _ _GAMMA_20 _LINEAR_TO_SRGB_CONVERSION
+    // #pragma multi_compile_local_fragment _ _USE_FAST_SRGB_LINEAR_CONVERSION
+    // #pragma multi_compile _ _USE_DRAW_PROCEDURAL
 
     #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
     #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Filtering.hlsl"
@@ -22,18 +22,21 @@ Shader "Hidden/LcL/ToonPost"
     // float _BloomIntensity 0.00
     // float4 _EnableEffect0  0.00, 0.00, 0.00, 0.00
     // float _LightenIntensity 0.00
+    
+    // _Lut2DTexParam = (1 / lut_width, 1 / lut_height, lut_height - 1)
     // float3 _Lut2DTexParam  0.00098, 0.03125, 31.00
+
     // float4 _Vignette_Params1 0.00, 0.00, 0.00, 1.00
     // float4 _Vignette_Params2 0.50, 0.50009, 0.00091, 0.00065
 
 
     // Hardcoded dependencies to reduce the number of variants
-    #if _BLOOM_LQ || _BLOOM_HQ || _BLOOM_LQ_DIRT || _BLOOM_HQ_DIRT
-        #define BLOOM
-        #if _BLOOM_LQ_DIRT || _BLOOM_HQ_DIRT
-            #define BLOOM_DIRT
-        #endif
-    #endif
+    // #if _BLOOM_LQ || _BLOOM_HQ || _BLOOM_LQ_DIRT || _BLOOM_HQ_DIRT
+    //     #define BLOOM
+    //     #if _BLOOM_LQ_DIRT || _BLOOM_HQ_DIRT
+    //         #define BLOOM_DIRT
+    //     #endif
+    // #endif
 
     TEXTURE2D_X(_SourceTex);
     TEXTURE2D_X(_Bloom_Texture);
@@ -48,8 +51,11 @@ Shader "Hidden/LcL/ToonPost"
     float _LightenIntensity;
     float3 _Lut2DTexParam;
 
-    float4 _Lut_Params;
+    // _UserLut_Params = (1 / lut_width, 1 / lut_height, lut_height - 1)
     float4 _UserLut_Params;
+
+    // ================================  ================================
+    float4 _Lut_Params;
     float4 _Bloom_Params;
     float _Bloom_RGBM;
     float4 _LensDirt_Params;
@@ -148,7 +154,7 @@ Shader "Hidden/LcL/ToonPost"
         // half4 lensFlare = SAMPLE_TEXTURE2D(_LensFlareTex, sampler_LinearClamp, uv);
         half4 lensFlare = float4(0, 0, 0, 0);
 
-        sourceTex = sourceTex + lensFlare;
+        color = color + lensFlare;
 
         if (0.0 < _LightenIntensity)
         {
@@ -168,38 +174,40 @@ Shader "Hidden/LcL/ToonPost"
 
 
         //Lut2D
-        color = color * 5.555 + 0.047995999;
+        color = color.zxy * 5.555 + 0.047995999;
         color = log2(color);
         color = color * 0.073499784 + 0.38603601;
         color = saturate(color);
 
 
-        float3 lutTemp = color * _Lut2DTexParam.zzz;
+        float3 lutTemp = color * _UserLut_Params.zzz;
         lutTemp.x = floor(lutTemp.x);
 
-        float4 u_xlat1;
-        u_xlat1.xy = (_Lut2DTexParam.xy * 0.5);
-        u_xlat1.yz = ((lutTemp.yz * _Lut2DTexParam.xy) + u_xlat1.xy);
-        u_xlat1.x = ((lutTemp.x * _Lut2DTexParam.y) + u_xlat1.y);
 
-        float3 lut0 = SAMPLE_TEXTURE2D_LOD(_InternalLut, sampler_LinearClamp, uv, 0);
+        float3 uvw;
+        uvw.xy = (_UserLut_Params.xy * 0.5);
+        uvw.yz = ((lutTemp.yz * _UserLut_Params.xy) + uvw.xy);
+        uvw.x = ((lutTemp.x * _UserLut_Params.y) + uvw.y);
 
+        float3 lut0 = SAMPLE_TEXTURE2D_LOD(_UserLut, sampler_LinearClamp, uvw.xz, 0);
 
-        u_xlat1.xy = u_xlat1.xz + float2(0, _Lut2DTexParam.y);
+        // return half4(uvw.zzz, 1);
 
-        float3 lut1 = SAMPLE_TEXTURE2D_LOD(_InternalLut, sampler_LinearClamp, u_xlat1.xy, 0);
-        float lutLerp = color.x * _Lut2DTexParam.z - lutTemp.x;
+        uvw.xy = uvw.xz + float2(0, _UserLut_Params.y);
+
+        float3 lut1 = SAMPLE_TEXTURE2D_LOD(_UserLut, sampler_LinearClamp, uvw.xy, 0);
+        float lutLerp = color.x * _UserLut_Params.z - lutTemp.x;
 
         float3 lut = lerp(lut0, lut1, lutLerp);
 
+        return half4(lut,1);
 
 
-
-
+        // ApplyLut2D()
 
         int3 u_xlati1, u_xlati4;
-        uint3 lessThanZero = (lut.xyz < float3(0.0, 0.0, 0.0)) ? uint3(4294967295u, 4294967295u, 4294967295u) : uint3(0, 0, 0);
-        uint3 greaterThanZero = (lut.xyz > float3(0.0, 0.0, 0.0)) ? uint3(4294967295u, 4294967295u, 4294967295u) : uint3(0, 0, 0);
+        uint3 lessThanZero = (lut.xyz < float3(0.0, 0.0, 0.0)) ? UINT_MAX : uint3(0, 0, 0);
+        uint3 greaterThanZero = (lut.xyz > float3(0.0, 0.0, 0.0)) ? UINT_MAX : uint3(0, 0, 0);
         u_xlati1 = int3(lessThanZero) - int3(greaterThanZero);
 
 
@@ -209,141 +217,22 @@ Shader "Hidden/LcL/ToonPost"
         bool3 u_xlatb0;
 
         u_xlat16_3 = abs(lut.xyz) * 12.92;
+        
+        u_xlat16_5 = pow(lut.xyz, 0.41666666);
 
-        // u_xlat16_5 = log2(abs(lut.xyz));
-        // u_xlat16_5 *= 0.41666666;
-        // u_xlat16_5 = exp2(u_xlat16_5);
-        u_xlat16_5 = pow(abs(lut.xyz), 0.41666666);
+        u_xlat16_5 = u_xlat16_5 * 1.0549999 - 0.055;
 
-        u_xlat16_5 = u_xlat16_5 * 1.0549999 + - 0.055;
 
-        u_xlat16_3 = lut.xyz >= float3(0.0031308001, 0.0031308001, 0.0031308001) ? u_xlat16_3 : u_xlat16_5;
+        u_xlat16_3 = 0.0031308001 >= lut.xyz ? u_xlat16_3 : u_xlat16_5;
 
 
         float4 finalColor;
-        finalColor.rgb = u_xlat16_3 * u_xlat16_2;
+        finalColor.rgb = u_xlat16_2 * u_xlat16_3;
         finalColor.a = dot(saturate(lut), float3(0.2126729, 0.7151522, 0.072175004));
 
 
 
         return finalColor;
-
-
-
-
-
-
-
-        // return half4(uv, 0, 1.0);
-        //
-
-
-        // ================================ URP ================================
-        // half3 color = (0.0).xxx;
-
-        // #if _CHROMATIC_ABERRATION
-        //     {
-        //         // Very fast version of chromatic aberration from HDRP using 3 samples and hardcoded
-        //         // spectral lut. Performs significantly better on lower end GPUs.
-        //         float2 coords = 2.0 * uv - 1.0;
-        //         float2 end = uv - coords * dot(coords, coords) * ChromaAmount;
-        //         float2 delta = (end - uv) / 3.0;
-
-        //         half r = SAMPLE_TEXTURE2D_X(_SourceTex, sampler_LinearClamp, uvDistorted).x;
-        //         half g = SAMPLE_TEXTURE2D_X(_SourceTex, sampler_LinearClamp, DistortUV(delta + uv)).y;
-        //         half b = SAMPLE_TEXTURE2D_X(_SourceTex, sampler_LinearClamp, DistortUV(delta * 2.0 + uv)).z;
-
-        //         color = half3(r, g, b);
-        //     }
-        // #else
-        //     {
-        //         color = SAMPLE_TEXTURE2D_X(_SourceTex, sampler_LinearClamp, uvDistorted).xyz;
-        //     }
-        // #endif
-
-
-        // #if defined(BLOOM)
-        //     {
-        //         #if _BLOOM_HQ && !defined(SHADER_API_GLES)
-        //             half4 bloom = SampleTexture2DBicubic(TEXTURE2D_X_ARGS(_Bloom_Texture, sampler_LinearClamp), uvDistorted, _Bloom_Texture_TexelSize.zwxy, (1.0).xx, unity_StereoEyeIndex);
-        //         #else
-        //             half4 bloom = SAMPLE_TEXTURE2D_X(_Bloom_Texture, sampler_LinearClamp, uvDistorted);
-        //         #endif
-
-        //         #if UNITY_COLORSPACE_GAMMA
-        //             bloom.xyz *= bloom.xyz; // γ to linear
-        //         #endif
-
-        //         UNITY_BRANCH
-        //         if (BloomRGBM > 0)
-        //         {
-        //             bloom.xyz = DecodeRGBM(bloom);
-        //         }
-
-        //         bloom.xyz *= BloomIntensity;
-        //         color += bloom.xyz * BloomTint;
-
-        //         #if defined(BLOOM_DIRT)
-        //             {
-        //                 // UVs for the dirt texture should be DistortUV(uv * DirtScale + DirtOffset) but
-        //                 // considering we use a cover-style scale on the dirt texture the difference
-        //                 // isn't massive so we chose to save a few ALUs here instead in case lens
-        //                 // distortion is active.
-        //                 half3 dirt = SAMPLE_TEXTURE2D(_LensDirt_Texture, sampler_LinearClamp, uvDistorted * LensDirtScale + LensDirtOffset).xyz;
-        //                 dirt *= LensDirtIntensity;
-        //                 color += dirt * bloom.xyz;
-        //             }
-        //         #endif
-        //     }
-        // #endif
-
-        // // To save on variants we'll use an uniform branch for vignette. Lower end platforms
-        // // don't like these but if we're running Uber it means we're running more expensive
-        // // effects anyway. Lower-end devices would limit themselves to on-tile compatible effect
-        // // and thus this shouldn't too much of a problem (famous last words).
-        // UNITY_BRANCH
-        // if (VignetteIntensity > 0)
-        // {
-        //     color = ApplyVignette(color, uvDistorted, VignetteCenter, VignetteIntensity, VignetteRoundness, VignetteSmoothness, VignetteColor);
-        // }
-
-        // // Color grading is always enabled when post-processing/uber is active
-
-        // {
-        // color = ApplyColorGrading(color, PostExposure, TEXTURE2D_ARGS(_InternalLut, sampler_LinearClamp), LutParams, TEXTURE2D_ARGS(_UserLut, sampler_LinearClamp), UserLutParams, UserLutContribution);
-        // }
-
-        // #if _FILM_GRAIN
-        //     {
-        //         color = ApplyGrain(color, uv, TEXTURE2D_ARGS(_Grain_Texture, sampler_LinearRepeat), GrainIntensity, GrainResponse, GrainScale, GrainOffset);
-        //     }
-        // #endif
-
-        // // When Unity is configured to use gamma color encoding, we ignore the request to convert to gamma 2.0 and instead fall back to sRGB encoding
-        // #if _GAMMA_20 && !UNITY_COLORSPACE_GAMMA
-        //     {
-        //         color = LinearToGamma20(color);
-        //     }
-        //     // Back to sRGB
-        // #elif UNITY_COLORSPACE_GAMMA || _LINEAR_TO_SRGB_CONVERSION
-        //     {
-        //         color = GetLinearToSRGB(color);
-        //     }
-        // #endif
-
-        // #if _DITHERING
-        //     {
-        //         color = ApplyDithering(color, uv, TEXTURE2D_ARGS(_BlueNoise_Texture, sampler_PointRepeat), DitheringScale, DitheringOffset);
-        //         // Assume color > 0 and prevent 0 - ditherNoise.
-        //         // Negative colors can cause problems if fed back to the postprocess via render to FP16 texture.
-        //         color = max(color, 0);
-        //     }
-        // #endif
-
-
-
-        // return half4(color, 1.0);
-
     }
 
     ENDHLSL
