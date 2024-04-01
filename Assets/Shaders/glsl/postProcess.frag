@@ -129,6 +129,8 @@ void main(){
   (u_xlat0.xyz = (u_xlat16_2.xyz * _Lut2DTexParam.zzz));
   (u_xlat0.x = floor(u_xlat0.x));
 
+// debugColor.xyz = u_xlat0.xxx*0.1;
+
 
   (u_xlat1.xy = (_Lut2DTexParam.xy * vec2(0.5, 0.5)));
   (u_xlat1.yz = ((u_xlat0.yz * _Lut2DTexParam.xy) + u_xlat1.xy));
@@ -138,25 +140,21 @@ void main(){
 
 // debugColor.xyz = u_xlat1.zzz;
 // float3 uvw;
-
   (u_xlat4.x = _Lut2DTexParam.y);
   (u_xlat4.y = 0.0);
   (u_xlat1.xy = (u_xlat1.xz + u_xlat4.xy));
 
-
-
   //lut1
   (u_xlat10_1.xyz = textureLod(_Lut2DTex, u_xlat1.xy, 0.0).xyz);
 
-
   (u_xlat0.x = ((u_xlat16_2.x * _Lut2DTexParam.z) + (-u_xlat0.x)));
-
 
   (u_xlat1.xyz = ((-u_xlat10_6.xyz) + u_xlat10_1.xyz));
   (u_xlat0.xyz = ((u_xlat0.xxx * u_xlat1.xyz) + u_xlat10_6.xyz));
 // u_xlat0.xyz = lut
 
-//
+// debugColor.xyz = u_xlat10_6.xyz;
+
   (u_xlat16_2.xyz = u_xlat0.xyz);
   (u_xlat16_2.xyz = clamp(u_xlat16_2.xyz, 0.0, 1.0));
 
@@ -168,16 +166,13 @@ void main(){
 
   (u_xlat16_2.xyz = vec3(u_xlati1.xyz));
 
+
+// color = LinearToSRGB(color);
   (u_xlat16_3.xyz = (abs(u_xlat0.xyz) * vec3(12.92, 12.92, 12.92)));
-  // (u_xlat16_5.xyz = log2(abs(u_xlat0.xyz)));
-  // (u_xlat16_5.xyz = (u_xlat16_5.xyz * vec3(0.41666666, 0.41666666, 0.41666666)));
-  // (u_xlat16_5.xyz = exp2(u_xlat16_5.xyz));
-u_xlat0.xyz = pow(u_xlat0.xyz,0.4);
-debugColor.xyz = u_xlat0.xyz;
-
+  (u_xlat16_5.xyz = log2(abs(u_xlat0.xyz)));
+  (u_xlat16_5.xyz = (u_xlat16_5.xyz * vec3(0.41666666, 0.41666666, 0.41666666)));
+  (u_xlat16_5.xyz = exp2(u_xlat16_5.xyz));
   (u_xlat16_5.xyz = ((u_xlat16_5.xyz * vec3(1.0549999, 1.0549999, 1.0549999)) + vec3(-0.055, -0.055, -0.055)));
-
-
   (u_xlatb0.xyz = greaterThanEqual(vec4(0.0031308001, 0.0031308001, 0.0031308001, 0.0), abs(u_xlat0.xyzx)).xyz);
   {
     vec3 hlslcc_movcTemp = u_xlat16_3;
@@ -186,6 +181,8 @@ debugColor.xyz = u_xlat0.xyz;
     (hlslcc_movcTemp.z = ((u_xlatb0.z) ? (u_xlat16_3.z) : (u_xlat16_5.z)));
     (u_xlat16_3 = hlslcc_movcTemp);
   }
+//---------------
+
 
   (SV_Target0.xyz = (u_xlat16_2.xyz * u_xlat16_3.xyz));
 

@@ -4,11 +4,11 @@ Shader "Hidden/LcL/ToonPost"
     #pragma exclude_renderers gles
     // #pragma multi_compile_local_fragment _ _DISTORTION
     // #pragma multi_compile_local_fragment _ _CHROMATIC_ABERRATION
-    // #pragma multi_compile_local_fragment _ _BLOOM_LQ _BLOOM_HQ _BLOOM_LQ_DIRT _BLOOM_HQ_DIRT
+    #pragma multi_compile_local_fragment _ _BLOOM_LQ _BLOOM_HQ _BLOOM_LQ_DIRT _BLOOM_HQ_DIRT
     // #pragma multi_compile_local_fragment _ _HDR_GRADING _TONEMAP_ACES _TONEMAP_NEUTRAL
     // #pragma multi_compile_local_fragment _ _FILM_GRAIN
     // #pragma multi_compile_local_fragment _ _DITHERING
-    // #pragma multi_compile_local_fragment _ _GAMMA_20 _LINEAR_TO_SRGB_CONVERSION
+    #pragma multi_compile_local_fragment _ _GAMMA_20 _LINEAR_TO_SRGB_CONVERSION
     // #pragma multi_compile_local_fragment _ _USE_FAST_SRGB_LINEAR_CONVERSION
     // #pragma multi_compile _ _USE_DRAW_PROCEDURAL
 
@@ -31,12 +31,12 @@ Shader "Hidden/LcL/ToonPost"
 
 
     // Hardcoded dependencies to reduce the number of variants
-    // #if _BLOOM_LQ || _BLOOM_HQ || _BLOOM_LQ_DIRT || _BLOOM_HQ_DIRT
-    //     #define BLOOM
-    //     #if _BLOOM_LQ_DIRT || _BLOOM_HQ_DIRT
-    //         #define BLOOM_DIRT
-    //     #endif
-    // #endif
+    #if _BLOOM_LQ || _BLOOM_HQ || _BLOOM_LQ_DIRT || _BLOOM_HQ_DIRT
+        #define BLOOM
+        #if _BLOOM_LQ_DIRT || _BLOOM_HQ_DIRT
+            #define BLOOM_DIRT
+        #endif
+    #endif
 
     TEXTURE2D_X(_SourceTex);
     TEXTURE2D_X(_Bloom_Texture);
@@ -141,20 +141,24 @@ Shader "Hidden/LcL/ToonPost"
         UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
         float2 uv = UnityStereoTransformScreenSpaceTex(input.uv);
-        float2 uvDistorted = uv;
         float4 sourceTex = SAMPLE_TEXTURE2D(_SourceTex, sampler_LinearClamp, uv);
 
         float3 color = max(sourceTex.xyz, 0.0);
 
 
-        half4 bloom = SAMPLE_TEXTURE2D(_Bloom_Texture, sampler_LinearClamp, uv);
-        color = bloom.xyz * BloomIntensity + color;
+        // ================================ Bloom ================================
+        #if defined(BLOOM)
+            {
+                half4 bloom = SAMPLE_TEXTURE2D(_Bloom_Texture, sampler_LinearClamp, uv);
+                color = bloom.xyz * BloomIntensity + color;
+            }
+        #endif
 
-
+        // ================================ LensFlare ================================
         // half4 lensFlare = SAMPLE_TEXTURE2D(_LensFlareTex, sampler_LinearClamp, uv);
         half4 lensFlare = float4(0, 0, 0, 0);
-
         color = color + lensFlare;
+
 
         if (0.0 < _LightenIntensity)
         {
@@ -163,75 +167,30 @@ Shader "Hidden/LcL/ToonPost"
             lighten = lighten * _LightenIntensity;
             color = max(color, lighten.xyz);
         }
-
+        // ================================ Vignette ================================
         if (_EnableEffect0.y != 0)
         {
             float3 vignette = ApplyVignetteToon(uv, VignetteCenter, VignetteIntensity, VignetteRoundness, VignetteSmoothness, VignetteColor);
+            // GrainNoise
             float3 grainNoise = ComputeGrainNoise(gl_FragCoord.xy, vignette);
-
             color = grainNoise * color;
         }
 
-
-        //Lut2D
-        color = color.zxy * 5.555 + 0.047995999;
-        color = log2(color);
-        color = color * 0.073499784 + 0.38603601;
-        color = saturate(color);
-
-
-        float3 lutTemp = color * _UserLut_Params.zzz;
-        lutTemp.x = floor(lutTemp.x);
-
-
-        float3 uvw;
-        uvw.xy = (_UserLut_Params.xy * 0.5);
-        uvw.yz = ((lutTemp.yz * _UserLut_Params.xy) + uvw.xy);
-        uvw.x = ((lutTemp.x * _UserLut_Params.y) + uvw.y);
-
-        float3 lut0 = SAMPLE_TEXTURE2D_LOD(_UserLut, sampler_LinearClamp, uvw.xz, 0);
-
-        // return half4(uvw.zzz, 1);
-
-        uvw.xy = uvw.xz + float2(0, _UserLut_Params.y);
-
-        float3 lut1 = SAMPLE_TEXTURE2D_LOD(_UserLut, sampler_LinearClamp, uvw.xy, 0);
-        float lutLerp = color.x * _UserLut_Params.z - lutTemp.x;
-
-        float3 lut = lerp(lut0, lut1, lutLerp);
-
-        return half4(lut,1);
-
-
-        // ApplyLut2D()
-
-        int3 u_xlati1, u_xlati4;
-        uint3 lessThanZero = (lut.xyz < float3(0.0, 0.0, 0.0)) ? UINT_MAX : uint3(0, 0, 0);
-        uint3 greaterThanZero = (lut.xyz > float3(0.0, 0.0, 0.0)) ? UINT_MAX : uint3(0, 0, 0);
-        u_xlati1 = int3(lessThanZero) - int3(greaterThanZero);
-
-
-        float3 u_xlat16_2 = float3(u_xlati1.xyz);
-
-        float3 u_xlat16_3, u_xlat16_5;
-        bool3 u_xlatb0;
-
-        u_xlat16_3 = abs(lut.xyz) * 12.92;
+        // ================================ Lut2D ================================
+        float3 inputLutSpace = saturate(LinearToLogC(color));
+        float3 outLut = ApplyLut2D(TEXTURE2D_ARGS(_UserLut, sampler_LinearClamp), inputLutSpace, UserLutParams);
+        color = lerp(color, outLut, UserLutContribution);
         
-        u_xlat16_5 = pow(lut.xyz, 0.41666666);
 
-        u_xlat16_5 = u_xlat16_5 * 1.0549999 - 0.055;
-
-
-        u_xlat16_3 = 0.0031308001 >= lut.xyz ? u_xlat16_3 : u_xlat16_5;
-
+        //    float3 inputLutSpace = saturate(LinearToLogC(color));
+        //     color = ApplyLut2D(TEXTURE2D_ARGS(_InternalLut, sampler_LinearClamp), inputLutSpace, LutParams);
+        
 
         float4 finalColor;
-        finalColor.rgb = u_xlat16_2 * u_xlat16_3;
-        finalColor.a = dot(saturate(lut), float3(0.2126729, 0.7151522, 0.072175004));
-
-
-
+        //最后的FinalPost 做了LinearToSRGB, 这里就不需要做了
+        // finalColor.rgb = LinearToSRGB(color);
+        finalColor.rgb = color;
+        finalColor.a = Luminance(color);
         return finalColor;
     }
 
