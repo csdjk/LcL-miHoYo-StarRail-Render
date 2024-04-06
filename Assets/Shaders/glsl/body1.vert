@@ -204,12 +204,9 @@ void main(){
     (u_xlat1.zw = in_TEXCOORD1.xy);
     (vs_TEXCOORD0 = u_xlat1);
 //-----------------------
-
     (vs_TEXCOORD16.xyz = vec3(0.0, 0.0, 0.0));
     (vs_COLOR0 = in_COLOR0);
-
-
-//vs_TEXCOORD1 = screenUV
+//vs_TEXCOORD1 = screenUV or positionNDC
     (u_xlat1.x = (u_xlat0.y * _ProjectionParams.x));
     (u_xlat1.w = (u_xlat1.x * 0.5));
     (u_xlat1.xz = (u_xlat0.xw * vec2(0.5, 0.5)));
