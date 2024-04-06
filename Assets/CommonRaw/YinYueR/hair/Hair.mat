@@ -182,6 +182,7 @@ Material:
     - _RenderType: 0
     - _Rim: 0
     - _RimLightIntensity: 3
+    - _RimLightMode: 1
     - _RimLightSmoothness: 0
     - _RimLightThreshold: 0.5
     - _RimLightWidth: 0.003

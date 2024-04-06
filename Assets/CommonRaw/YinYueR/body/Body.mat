@@ -25,6 +25,7 @@ Material:
   m_ValidKeywords:
   - _USE_MATERIAL_VALUES_LUT
   m_InvalidKeywords:
+  - _DEPTH_RIM_LIGHT
   - _ES_CHARACTERDISABLELOCALMAINLIGHT_ON
   - _ES_LEVEL_ADJUST_ON
   - _USESELFOUTLINE_ON
@@ -189,6 +190,7 @@ Material:
     - _RenderType: 0
     - _Rim: 0
     - _RimLightIntensity: 3
+    - _RimLightMode: 1
     - _RimLightSmoothness: 0
     - _RimLightThreshold: 1
     - _RimLightWidth: 0.003

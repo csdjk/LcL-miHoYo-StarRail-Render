@@ -40,6 +40,7 @@ Shader "Hidden/LcL/ToonPost"
 
     TEXTURE2D_X(_SourceTex);
     TEXTURE2D_X(_Bloom_Texture);
+
     TEXTURE2D(_LensDirt_Texture);
     TEXTURE2D(_Grain_Texture);
     TEXTURE2D(_InternalLut);

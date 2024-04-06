@@ -263,6 +263,37 @@ bvec2 u_xlatb10;
 float u_xlat11;
 bool u_xlatb11;
 float u_xlat15;
+
+float getFov(mat4 projectionMatrix) {
+    float f = projectionMatrix[1][1];
+    return 2.0 * atan(1.0 / f);
+}
+
+float getNear(mat4 projectionMatrix) {
+    float A = projectionMatrix[2][2];
+    float B = projectionMatrix[3][2];
+    return B / (A - 1.0);
+}
+
+float getFar(mat4 projectionMatrix) {
+    float A = projectionMatrix[2][2];
+    float B = projectionMatrix[3][2];
+    return B / (A + 1.0);
+}
+
+float getNearWidth(mat4 projectionMatrix) {
+    float f = projectionMatrix[1][1];
+    float near = getNear(projectionMatrix);
+    return 2.0 * near * tan(getFov(projectionMatrix) / 2.0);
+}
+
+float getFarWidth(mat4 projectionMatrix) {
+    float f = projectionMatrix[1][1];
+    float far = getFar(projectionMatrix);
+    return 2.0 * far * tan(getFov(projectionMatrix) / 2.0);
+}
+
+
 void main(){
     (u_xlat0.xyz = (hlslcc_mtx4x4unity_MatrixInvV[0].yyy * hlslcc_mtx4x4unity_WorldToObject[1].xyz));
     (u_xlat0.xyz = ((hlslcc_mtx4x4unity_WorldToObject[0].xyz * hlslcc_mtx4x4unity_MatrixInvV[0].xxx) + u_xlat0.xyz));
@@ -325,8 +356,11 @@ void main(){
     (u_xlat2.xyz = ((hlslcc_mtx4x4unity_ObjectToWorld[2].xyz * in_POSITION0.zzz) + u_xlat2.xyz));
     (u_xlat2.xyz = (u_xlat2.xyz + hlslcc_mtx4x4unity_ObjectToWorld[3].xyz));
     (u_xlat4.xyz = (u_xlat2.xyz + (-_WorldSpaceCameraPos.xyz)));
-    //vs_TEXCOORD6 = positionWS
-//    (vs_TEXCOORD6.xyz = u_xlat2.xyz);
+    // vs_TEXCOORD6 = positionWS
+   (vs_TEXCOORD6.xyz = u_xlat2.xyz);
+   
+
+
     //_OutlineExtdStart = 6.52 , _OutlineExtdMax = 18.16
     //view length
     (u_xlat11 = dot(u_xlat4.xyz, u_xlat4.xyz));
@@ -374,7 +408,7 @@ void main(){
     (u_xlati5 = ((u_xlatb10.y) ? (u_xlati0.y) : (1)));
     (u_xlati0.x = ((u_xlatb10.x) ? (u_xlati0.x) : (u_xlati5)));
     (u_xlatb0 = (0 < u_xlati0.x));
-    (vs_TEXCOORD6.xyz = u_xlati0.xxx);
+    // (vs_TEXCOORD6.xyz = u_xlati0.xxx);
 
     (gl_Position = ((bool(u_xlatb0)) ? (u_xlat1) : (vec4(-99.0, -99.0, -99.0, 1.0))));
     //vs_TEXCOORD0 = uv

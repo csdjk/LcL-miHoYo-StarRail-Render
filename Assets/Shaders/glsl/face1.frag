@@ -969,12 +969,16 @@ void main(){
 
   (u_xlat16_14.xyz = ((u_xlat16_12.xxx * (-u_xlat16_14.xyz)) + vec3(1.0, 1.0, 1.0)));
   (u_xlat16_16.xyz = (u_xlat16_16.xyz * u_xlat1.xyz));
+  //u_xlat9 = LightColor
+debugColor = u_xlat1.xyz;
+
   (u_xlat16_16.xyz = (u_xlat9.xyz * u_xlat16_16.xyz));
   (u_xlat16_12.x = ((u_xlat16_17.x * (-_mBloomIntensity0)) + _mBloomIntensity0));
   (u_xlat16_17.xyz = (u_xlat16_37.xyz * u_xlat16_12.xxx));
   (u_xlat16_14.xyz = ((u_xlat16_16.xyz * u_xlat16_14.xyz) + u_xlat16_17.xyz));
 
   (u_xlat16_14.xyz = (u_xlat16_40.xyz + u_xlat16_14.xyz));
+  //
   (u_xlat16_14.xyz = ((_ES_AddColor.xyz * u_xlat16_37.xyz) + u_xlat16_14.xyz));
   (u_xlatb75 = (_EmissionThreshold < u_xlat16_15.x));
   (u_xlat16_12.x = (u_xlat16_15.x + (-_EmissionThreshold)));
@@ -1011,7 +1015,7 @@ void main(){
 
   (u_xlat16_12.xyz = (u_xlat16_12.xyz * u_xlat16_14.xyz));
   (u_xlat16_12.xyz = (u_xlat16_12.xyz + u_xlat16_12.xyz));
-debugColor = u_xlat16_12.xyz;
+// debugColor = u_xlat16_12.xyz;
 
   //u_xlat16_87 = 1
   (u_xlat16_87 = (_mBloomIntensity + 1.0));

@@ -1,12 +1,9 @@
 using System;
 using UnityEngine.Experimental.Rendering;
 using Unity.Mathematics;
-using LcLGame;
-
 
 namespace UnityEngine.Rendering.Universal
 {
-
     [ExecuteAlways]
     public class PlanerReflection : MonoBehaviour
     {

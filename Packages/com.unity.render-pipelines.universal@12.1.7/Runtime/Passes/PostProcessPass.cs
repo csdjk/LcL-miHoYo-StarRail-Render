@@ -1166,12 +1166,6 @@ namespace UnityEngine.Rendering.Universal.Internal
                 Blit(cmd, highMip, BlitDstDiscardContent(cmd, dst), bloomMaterial, 3);
             }
 
-            // Cleanup
-            for (int i = 0; i < mipCount; i++)
-            {
-                cmd.ReleaseTemporaryRT(ShaderConstants._BloomMipDown[i]);
-                if (i > 0) cmd.ReleaseTemporaryRT(ShaderConstants._BloomMipUp[i]);
-            }
 
             // Setup bloom on uber
             var tint = m_Bloom.tint.value.linear;
@@ -1182,7 +1176,40 @@ namespace UnityEngine.Rendering.Universal.Internal
             uberMaterial.SetVector(ShaderConstants._Bloom_Params, bloomParams);
             uberMaterial.SetFloat(ShaderConstants._Bloom_RGBM, m_UseRGBM ? 1f : 0f);
 
-            cmd.SetGlobalTexture(ShaderConstants._Bloom_Texture, ShaderConstants._BloomMipUp[0]);
+            //todo:Toon
+            //只合并4张RT
+            for (int i = 0; i < 4; i++)
+            {
+                if (i < mipCount)
+                {
+                    cmd.SetGlobalTexture("_Bloom_Texture" + i, ShaderConstants._BloomMipUp[i]);
+                }
+                else
+                {
+                    cmd.SetGlobalTexture("_Bloom_Texture" + i, Texture2D.blackTexture);
+                }
+            }
+            Blit(cmd, ShaderConstants._BloomMipUp[0], BlitDstDiscardContent(cmd, ShaderConstants._BloomMipDown[0]), bloomMaterial, 4);
+            //----------------------
+
+            cmd.SetGlobalTexture(ShaderConstants._Bloom_Texture, ShaderConstants._BloomMipDown[0]);
+            // Cleanup
+            for (int i = 0; i < mipCount; i++)
+            {
+                if (i > 0) cmd.ReleaseTemporaryRT(ShaderConstants._BloomMipDown[i]);
+                cmd.ReleaseTemporaryRT(ShaderConstants._BloomMipUp[i]);
+            }
+
+
+
+            // cmd.SetGlobalTexture(ShaderConstants._Bloom_Texture, ShaderConstants._BloomMipUp[0]);
+
+            // Cleanup
+            // for (int i = 0; i < mipCount; i++)
+            // {
+            //     cmd.ReleaseTemporaryRT(ShaderConstants._BloomMipDown[i]);
+            //     if (i > 0) cmd.ReleaseTemporaryRT(ShaderConstants._BloomMipUp[i]);
+            // }
 
             // Setup lens dirtiness on uber
             // Keep the aspect ratio correct & center the dirt texture, we don't want it to be
@@ -1445,73 +1472,73 @@ namespace UnityEngine.Rendering.Universal.Internal
                 switch (cameraData.imageScalingMode)
                 {
                     case ImageScalingMode.Upscaling:
-                    {
-                        // In the upscaling case, set material keywords based on the selected upscaling filter
-                        // Note: If FSR is enabled, we go down this path regardless of the current render scale. We do this because
-                        //       FSR still provides visual benefits at 100% scale. This will also make the transition between 99% and 100%
-                        //       scale less obvious for cases where FSR is used with dynamic resolution scaling.
-                        switch (cameraData.upscalingFilter)
                         {
-                            case ImageUpscalingFilter.Point:
+                            // In the upscaling case, set material keywords based on the selected upscaling filter
+                            // Note: If FSR is enabled, we go down this path regardless of the current render scale. We do this because
+                            //       FSR still provides visual benefits at 100% scale. This will also make the transition between 99% and 100%
+                            //       scale less obvious for cases where FSR is used with dynamic resolution scaling.
+                            switch (cameraData.upscalingFilter)
                             {
-                                material.EnableKeyword(ShaderKeywordStrings.PointSampling);
-                                break;
+                                case ImageUpscalingFilter.Point:
+                                    {
+                                        material.EnableKeyword(ShaderKeywordStrings.PointSampling);
+                                        break;
+                                    }
+
+                                case ImageUpscalingFilter.Linear:
+                                    {
+                                        // Do nothing as linear is the default filter in the shader
+                                        break;
+                                    }
+
+                                case ImageUpscalingFilter.FSR:
+                                    {
+                                        m_Materials.easu.shaderKeywords = null;
+
+                                        var upscaleRtDesc = tempRtDesc;
+                                        upscaleRtDesc.width = cameraData.pixelWidth;
+                                        upscaleRtDesc.height = cameraData.pixelHeight;
+
+                                        // EASU
+                                        cmd.GetTemporaryRT(ShaderConstants._UpscaledTexture, upscaleRtDesc, FilterMode.Point);
+                                        isUpscaledTextureUsed = true;
+
+                                        var fsrInputSize = new Vector2(cameraData.cameraTargetDescriptor.width, cameraData.cameraTargetDescriptor.height);
+                                        var fsrOutputSize = new Vector2(cameraData.pixelWidth, cameraData.pixelHeight);
+                                        FSRUtils.SetEasuConstants(cmd, fsrInputSize, fsrInputSize, fsrOutputSize);
+
+                                        Blit(cmd, sourceRtId, ShaderConstants._UpscaledTexture, m_Materials.easu);
+
+                                        // RCAS
+                                        // Use the override value if it's available, otherwise use the default.
+                                        float sharpness = cameraData.fsrOverrideSharpness ? cameraData.fsrSharpness : FSRUtils.kDefaultSharpnessLinear;
+
+                                        // Set up the parameters for the RCAS pass unless the sharpness value indicates that it wont have any effect.
+                                        if (cameraData.fsrSharpness > 0.0f)
+                                        {
+                                            // RCAS is performed during the final post blit, but we set up the parameters here for better logical grouping.
+                                            material.EnableKeyword(ShaderKeywordStrings.Rcas);
+                                            FSRUtils.SetRcasConstantsLinear(cmd, sharpness);
+                                        }
+
+                                        // Update the source texture for the next operation
+                                        cmd.SetGlobalTexture(ShaderPropertyId.sourceTex, ShaderConstants._UpscaledTexture);
+                                        PostProcessUtils.SetSourceSize(cmd, upscaleRtDesc);
+
+                                        break;
+                                    }
                             }
 
-                            case ImageUpscalingFilter.Linear:
-                            {
-                                // Do nothing as linear is the default filter in the shader
-                                break;
-                            }
-
-                            case ImageUpscalingFilter.FSR:
-                            {
-                                m_Materials.easu.shaderKeywords = null;
-
-                                var upscaleRtDesc = tempRtDesc;
-                                upscaleRtDesc.width = cameraData.pixelWidth;
-                                upscaleRtDesc.height = cameraData.pixelHeight;
-
-                                // EASU
-                                cmd.GetTemporaryRT(ShaderConstants._UpscaledTexture, upscaleRtDesc, FilterMode.Point);
-                                isUpscaledTextureUsed = true;
-
-                                var fsrInputSize = new Vector2(cameraData.cameraTargetDescriptor.width, cameraData.cameraTargetDescriptor.height);
-                                var fsrOutputSize = new Vector2(cameraData.pixelWidth, cameraData.pixelHeight);
-                                FSRUtils.SetEasuConstants(cmd, fsrInputSize, fsrInputSize, fsrOutputSize);
-
-                                Blit(cmd, sourceRtId, ShaderConstants._UpscaledTexture, m_Materials.easu);
-
-                                // RCAS
-                                // Use the override value if it's available, otherwise use the default.
-                                float sharpness = cameraData.fsrOverrideSharpness ? cameraData.fsrSharpness : FSRUtils.kDefaultSharpnessLinear;
-
-                                // Set up the parameters for the RCAS pass unless the sharpness value indicates that it wont have any effect.
-                                if (cameraData.fsrSharpness > 0.0f)
-                                {
-                                    // RCAS is performed during the final post blit, but we set up the parameters here for better logical grouping.
-                                    material.EnableKeyword(ShaderKeywordStrings.Rcas);
-                                    FSRUtils.SetRcasConstantsLinear(cmd, sharpness);
-                                }
-
-                                // Update the source texture for the next operation
-                                cmd.SetGlobalTexture(ShaderPropertyId.sourceTex, ShaderConstants._UpscaledTexture);
-                                PostProcessUtils.SetSourceSize(cmd, upscaleRtDesc);
-
-                                break;
-                            }
+                            break;
                         }
 
-                        break;
-                    }
-
                     case ImageScalingMode.Downscaling:
-                    {
-                        // In the downscaling case, we don't perform any sort of filter override logic since we always want linear filtering
-                        // and it's already the default option in the shader.
+                        {
+                            // In the downscaling case, we don't perform any sort of filter override logic since we always want linear filtering
+                            // and it's already the default option in the shader.
 
-                        break;
-                    }
+                            break;
+                        }
                 }
             }
             else if (isFxaaEnabled)
@@ -1598,6 +1625,7 @@ namespace UnityEngine.Rendering.Universal.Internal
                 bloom = Load(data.shaders.bloomPS);
                 scalingSetup = Load(data.shaders.scalingSetupPS);
                 easu = Load(data.shaders.easuPS);
+                //todo:Toon
                 // uber = Load(data.shaders.uberPostPS);
                 uber = Load(Shader.Find("Hidden/LcL/ToonPost"));
 

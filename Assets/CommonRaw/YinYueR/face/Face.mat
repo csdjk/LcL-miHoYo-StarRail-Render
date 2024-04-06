@@ -160,8 +160,8 @@ Material:
     - _ES_SPIntensity: 1
     - _EYE_INFO: 0
     - _EYE_INFO_FoldoutState: 1
-    - _EmissionIntensity: 7.07
-    - _EmissionThreshold: 0.348
+    - _EmissionIntensity: 0.6
+    - _EmissionThreshold: 0.8
     - _EnvironmentReflections: 1
     - _EyeShadowAngleMin: 0.85
     - _EyeShadowMaxAngle: 1
@@ -187,7 +187,7 @@ Material:
     - _OutlineExtdStart: 6.52
     - _OutlineOffset: 0
     - _OutlineScale: 0.039
-    - _OutlineWidth: 0.02
+    - _OutlineWidth: 0.0129
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _RampLevel: 8

@@ -86,6 +86,26 @@ mat4 rotateXYZ(vec3 angles) {
 
     return rotateZ * rotateY * rotateX;
 }
+vec3 getEulerAngles() {
+    vec3 rotation;
+
+    // Assuming the angles are in radians.
+    if (hlslcc_mtx4x4unity_ObjectToWorld[0][0] == 1.0) {
+        rotation.x = atan(hlslcc_mtx4x4unity_ObjectToWorld[0][2], hlslcc_mtx4x4unity_ObjectToWorld[2][3]);
+        rotation.y = 0;
+        rotation.z = 0;
+    } else if (hlslcc_mtx4x4unity_ObjectToWorld[0][0] == -1.0) {
+        rotation.x = atan(hlslcc_mtx4x4unity_ObjectToWorld[0][2], hlslcc_mtx4x4unity_ObjectToWorld[2][3]);
+        rotation.y = 0;
+        rotation.z = 0;
+    } else {
+        rotation.x = atan(-hlslcc_mtx4x4unity_ObjectToWorld[1][2], hlslcc_mtx4x4unity_ObjectToWorld[1][1]);
+        rotation.y = asin(hlslcc_mtx4x4unity_ObjectToWorld[0][2]);
+        rotation.z = atan(-hlslcc_mtx4x4unity_ObjectToWorld[2][0], hlslcc_mtx4x4unity_ObjectToWorld[0][0]);
+    }
+
+    return rotation;
+}
 
 void main(){
   (u_xlatb0 = (0.5 < _ES_EP_Enable));
@@ -167,7 +187,8 @@ void main(){
   (u_xlat5.xyz = ((-u_xlat4.xyz) + _WorldSpaceCameraPos.xyz));
   (vs_TEXCOORD7.xyz = u_xlat4.xyz);
 
-
+  vec3 eulerAngles = getEulerAngles();
+vs_TEXCOORD7.xyz = eulerAngles;
 //-----------------------------------
 
 //u_xlat4 = viewDirWS

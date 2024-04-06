@@ -80,6 +80,9 @@ vec3 debugColor = vec3(1.0, 0.0, 0.0);
   (u_xlat0.x = dot(vs_TEXCOORD3.xyz, vs_TEXCOORD3.xyz));
   (u_xlat0.x = inversesqrt(u_xlat0.x));
   (u_xlat0.xyz = (u_xlat0.xxx * vs_TEXCOORD3.xyz));
+
+debugColor.xyz = u_xlat0.xyz;
+
   (u_xlat1.xyz = (u_xlat0.yyy * hlslcc_mtx4x4unity_WorldToObject[1].xyz));
   (u_xlat1.xyz = ((hlslcc_mtx4x4unity_WorldToObject[0].xyz * u_xlat0.xxx) + u_xlat1.xyz));
   (u_xlat1.xyz = ((hlslcc_mtx4x4unity_WorldToObject[2].xyz * u_xlat0.zzz) + u_xlat1.xyz));
@@ -118,7 +121,7 @@ vec3 debugColor = vec3(1.0, 0.0, 0.0);
   (u_xlat16_0.xzw = texture(_BottomTex, u_xlat0.xz).xyz);
   (u_xlat1.xy = ((vs_TEXCOORD1.xy * _BaseTex_ST.xy) + _BaseTex_ST.zw));
   (u_xlat16_1.xyz = texture(_BaseTex, u_xlat1.xy).xzw);
-// debugColor = u_xlat16_1.zzz;
+// debugColor.xy = vs_TEXCOORD1.xy;
 
   (u_xlat0.xzw = (u_xlat16_0.xzw * u_xlat16_1.yyy));
   (u_xlat16_3.xyz = (u_xlat0.xzw * _BottomColor.xyz));
@@ -151,7 +154,6 @@ vec3 debugColor = vec3(1.0, 0.0, 0.0);
 
   (u_xlat0.xy = ((vs_TEXCOORD1.xy * _LightTex_ST.xy) + _LightTex_ST.zw));
   (u_xlat16_0.x = texture(_LightTex, u_xlat0.xy).x);
-debugColor.xy = vs_TEXCOORD1.xy;
 
 
   (u_xlat16_20 = log2(u_xlat16_0.x));

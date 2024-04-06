@@ -302,6 +302,7 @@ void main(){
   (u_xlat1.xy = ((vs_TEXCOORD1.xy * _StarTexUV2Coord.xy) + _StarTexUV2Coord.zw));
   (u_xlat15.xy = (vs_TEXCOORD4.xy * vec2(_StarDepth)));
 // debugColor.xyz = vs_TEXCOORD7.xyz ;
+  debugColor.xyz = vs_TEXCOORD7.xyz;
 
   (u_xlat2.xy = ((u_xlat1.xy * vec2(0.40000001, 0.40000001)) + u_xlat15.xy));
   (u_xlat16_1.x = texture(_StarTex, u_xlat1.xy).x);
@@ -309,6 +310,7 @@ void main(){
   (u_xlat2.xy = ((vs_TEXCOORD0.xy * _StarTexUV1Coord.xy) + _StarTexUV1Coord.zw));
   (u_xlat15.xy = ((u_xlat2.xy * vec2(0.40000001, 0.40000001)) + u_xlat15.xy));
   (u_xlat16_2.x = texture(_StarTex, u_xlat2.xy).x);
+  // debugColor.xy = u_xlat2.xy;
   (u_xlat16_15 = texture(_StarTex, u_xlat15.xy).y);
   (u_xlat8.x = ((-u_xlat16_15) + u_xlat16_8));
   (u_xlat1.y = ((u_xlat16_13.x * u_xlat8.x) + u_xlat16_15));
@@ -336,7 +338,7 @@ void main(){
   (u_xlat1.xyz = (u_xlat16_1.xyz + (-u_xlat16_2.xyz)));
   (u_xlat1.xyz = ((u_xlat16_13.xxx * u_xlat1.xyz) + u_xlat16_2.xyz));
 
-debugColor = u_xlat16_2.xyz;
+// debugColor = u_xlat16_2.xyz;
 
   (u_xlat16_13.xyz = ((-u_xlat1.xyz) + vec3(1.0, 1.0, 1.0)));
   (u_xlat16_13.xyz = ((vec3(_Desaturate) * u_xlat16_13.xyz) + u_xlat1.xyz));

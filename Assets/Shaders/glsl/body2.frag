@@ -532,6 +532,7 @@ void main(){
     {
         (u_xlat16_32 = (u_xlat16_2.x + -1.0));
         (u_xlat16_32 = ((_RimLightMode * u_xlat16_32) + 1.0));
+        //u_xlat16_32 = lerp(1,u_xlat16_2.x,_RimLightMode)
         (u_xlat16_32 = (u_xlat16_32 * _RimWidth));
         //u_xlat16_18.x = NdotL
         (u_xlat16_18.x = dot(u_xlat16_8.xyz, u_xlat16_18.xyz));

@@ -26,6 +26,7 @@ Material:
   - _TOON_BACK_COLOR
   - _USE_MATERIAL_VALUES_LUT
   m_InvalidKeywords:
+  - _DEPTH_RIM_LIGHT
   - _ES_LEVEL_ADJUST_ON
   - _USESELFOUTLINE_ON
   m_LightmapFlags: 4
@@ -189,6 +190,7 @@ Material:
     - _RenderType: 0
     - _Rim: 0
     - _RimLightIntensity: 2
+    - _RimLightMode: 1
     - _RimLightSmoothness: 0
     - _RimLightThreshold: 1
     - _RimLightWidth: 0.003

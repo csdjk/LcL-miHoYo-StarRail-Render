@@ -59,6 +59,7 @@ Shader "LcL/ToonBody"
         [FoldoutEnd]_ES_RimShadowIntensity ("ES Rim Shadow Intensity", Range(0, 3)) = 1
 
         [Foldout(_DEPTH_RIM_LIGHT)]_DEPTH_RIM_LIGHT ("Depth Rim Light", float) = 1
+        _RimLightMode ("Rim Light Mode", Range(0, 1)) = 1
         _RimLightColor ("Rim Light Color", Color) = (1, 1, 1, 1)
         _RimLightWidth ("Rim Light Width", Range(0, 0.01)) = 0.002
         _RimLightIntensity ("Rim Light Intensity", Range(0, 5)) = 2
@@ -166,6 +167,7 @@ Shader "LcL/ToonBody"
             float4 _FresnelBSI;
             float _FresnelColorStrength;
 
+            float _RimLightMode;
             float4 _RimShadowColor;
             float _RimShadowCt;
             float _RimShadowWidth;
@@ -225,6 +227,14 @@ Shader "LcL/ToonBody"
         {
             Tags { "LightMode" = "UniversalForward" }
             Blend SrcAlpha OneMinusSrcAlpha
+
+            Stencil
+            {
+                Ref 1
+                Comp always
+                Pass replace
+            }
+            
             HLSLPROGRAM
             #pragma prefer_hlslcc gles
             #pragma only_renderers gles gles3 glcore d3d11
@@ -238,11 +248,12 @@ Shader "LcL/ToonBody"
             #pragma shader_feature _USE_MATERIAL_VALUES_LUT
 
             // URP Keywords
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS_CASCADE
+            // #pragma multi_compile _ _MAIN_LIGHT_SHADOWS
+            // #pragma multi_compile _ _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile _ _SHADOWS_SOFT
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
 
             #pragma multi_compile_fog
 
@@ -327,7 +338,7 @@ Shader "LcL/ToonBody"
                 return inputData;
             }
 
-            float CalculateDepthRimLight(float2 screenPos, float3 normalWS, float depth)
+            float CalculateDepthRimLight(float2 screenPos, float3 normalWS, float depth, float rimLightWidth)
             {
                 float3 normalVS = TransformWorldToViewDir(normalWS, true);
 
@@ -335,7 +346,7 @@ Shader "LcL/ToonBody"
                 float depthSelf = LinearEyeDepth(depth, _ZBufferParams);
 
                 //Offset Depth
-                float2 offset = screenPos + normalVS * _RimLightWidth;
+                float2 offset = screenPos + normalVS * rimLightWidth;
                 float depthOffset = SampleSceneDepth(offset);
                 depthOffset = LinearEyeDepth(depthOffset, _ZBufferParams);
 
@@ -403,7 +414,7 @@ Shader "LcL/ToonBody"
 
                 half NdotL = saturate(dot(inputData.normalWS, mainLight.direction));
                 half halfLambert = saturate(NdotL * 0.5 + 0.5);
-                //todo:这里计算有可能有问题
+
                 #ifdef _TOON_HAIR
                     halfLambert = dot(halfLambert.xx, shadowAO.xx);
                 #else
@@ -447,8 +458,10 @@ Shader "LcL/ToonBody"
 
                 float rampMode = _ES_CharacterToonRampMode - _CharacterToonRampModeCompensation;
                 rampMode = clamp(rampMode, 0.0, 1.0);
-                float3 rampColor = rampCool.xyz - ramp.xyz;
-                rampColor = rampMode.xxx * rampColor.xyz + ramp.xyz;
+
+                float3 rampColor = lerp(ramp.xyz, rampCool.xyz, rampMode);
+                // float3 rampColor = rampCool.xyz - ramp.xyz;
+                // rampColor = rampMode.xxx * rampColor.xyz + ramp.xyz;
 
                 //---------------------------------------------
                 float diffuseShadowMask = diffuseRampUV.x * 1 - 0.8;
@@ -635,7 +648,10 @@ Shader "LcL/ToonBody"
                 //Depth Rim Light---------------------------------
                 if (_DEPTH_RIM_LIGHT > 0.5)
                 {
-                    float rimLight = CalculateDepthRimLight(screenUV, inputData.normalWS, input.positionCS.z);
+                    // float rimLightWidth = _RimLightWidth;
+                    float rimLightWidth = _RimLightWidth * lerp(1, mask.x, _RimLightMode);
+
+                    float rimLight = CalculateDepthRimLight(screenUV, inputData.normalWS, input.positionCS.z, rimLightWidth);
 
                     #ifdef _USE_MATERIAL_VALUES_LUT
                         packuv = float3(rampLevel.x, 3, 0);

@@ -355,6 +355,8 @@ Shader "LcL/ToonSky"
             half4 frag(Varyings input) : SV_Target
             {
                 float perlinNoise = PerlinNoise(input.positionWS, input.normalWS);
+
+
                 float4 color = 0;
                 float4 vs_TEXCOORD0 = input.uv;
                 float4 vs_TEXCOORD1 = input.uv1;
@@ -466,6 +468,7 @@ Shader "LcL/ToonSky"
 
                 u_xlat15.xy = (vs_TEXCOORD4.xy * (_StarDepth));
                 // color.xyz = vs_TEXCOORD7.xyz;
+                // return float4(vs_TEXCOORD4.xyz,1);
 
                 u_xlat2.xy = ((u_xlat1.xy * float2(0.40000001, 0.40000001)) + u_xlat15.xy);
                 u_xlat16_1.x = SAMPLE_TEXTURE2D(_StarTex, sampler_StarTex, u_xlat1.xy).x;
@@ -473,13 +476,18 @@ Shader "LcL/ToonSky"
                 u_xlat2.xy = ((vs_TEXCOORD0.xy * _StarTexUV1Coord.xy) + _StarTexUV1Coord.zw);
                 u_xlat15.xy = ((u_xlat2.xy * float2(0.40000001, 0.40000001)) + u_xlat15.xy);
                 u_xlat16_2.x = SAMPLE_TEXTURE2D(_StarTex, sampler_StarTex, u_xlat2.xy).x;
+
+
+                u_xlat15.xy = vs_TEXCOORD0.xy * _StarTexUV1Coord.xy + _StarTexUV1Coord.zw + vs_TEXCOORD4.xy*_StarDepth;
                 u_xlat16_15 = SAMPLE_TEXTURE2D(_StarTex, sampler_StarTex, u_xlat15.xy).y;
+                // return float4(u_xlat16_15.xxx,1);
                 u_xlat8.x = ((-u_xlat16_15) + u_xlat16_8);
                 u_xlat1.y = ((u_xlat16_13.x * u_xlat8.x) + u_xlat16_15);
                 u_xlat1.x = (u_xlat16_1.x + (-u_xlat16_2.x));
                 u_xlat1.x = ((u_xlat16_13.x * u_xlat1.x) + u_xlat16_2.x);
                 u_xlat1.xy = (u_xlat1.xy * float2(_StarBrightness1, _StarBrightness2));
                 u_xlat1.x = ((u_xlat1.x * u_xlat16_6.x) + u_xlat1.y);
+
                 u_xlat8.xy = (vs_TEXCOORD2.xy * _StarNoiseTiling.xy);
                 u_xlat22 = (_Time.y * _StarScintillationSpeed);
                 u_xlat2 = ((u_xlat22) * float4(0.40000001, 0.2, 0.1, 0.5));
@@ -488,6 +496,7 @@ Shader "LcL/ToonSky"
                 u_xlat16_22 = SAMPLE_TEXTURE2D(_StarTex, sampler_StarTex, u_xlat2.xy).z;
                 u_xlat16_8 = SAMPLE_TEXTURE2D(_StarTex, sampler_StarTex, u_xlat8.xy).z;
                 u_xlat8.x = (u_xlat16_8 * u_xlat16_22);
+
                 u_xlat16_6.x = (u_xlat8.x * 3.0);
                 u_xlat16_6.x = clamp(u_xlat16_6.x, 0.0, 1.0);
                 u_xlat16_6.x = (u_xlat1.x * u_xlat16_6.x);
@@ -515,6 +524,7 @@ Shader "LcL/ToonSky"
                 u_xlat16_6.xyz = (u_xlat16_6.xyz * _ES_EffectIntensityScale);
                 u_xlat16_27 = max(u_xlat16_6.y, u_xlat16_6.x);
                 u_xlat16_27 = max(u_xlat16_6.z, u_xlat16_27);
+
                 u_xlat1.x = max(u_xlat16_27, 0.0099999998);
                 u_xlat8.x = (u_xlat1.x + (-_ES_EP_EffectParticleBottom));
                 u_xlat15.x = ((-_ES_EP_EffectParticleBottom) + _ES_EP_EffectParticleTop);
@@ -524,16 +534,21 @@ Shader "LcL/ToonSky"
                 u_xlat15.x = ((u_xlat8.x * - 2.0) + 3.0);
                 u_xlat8.x = (u_xlat8.x * u_xlat8.x);
                 u_xlat8.x = (u_xlat8.x * u_xlat15.x);
+
                 u_xlat16_27 = ((-_ES_EP_EffectParticleBottom) + _ES_EP_EffectParticleTop);
                 u_xlat16_27 = ((u_xlat8.x * u_xlat16_27) + _ES_EP_EffectParticleBottom);
                 u_xlat8.x = ((-u_xlat1.x) + u_xlat16_27);
+
                 u_xlat8.x = ((_ES_EP_EffectParticle * u_xlat8.x) + u_xlat1.x);
+
                 u_xlat8.x = ((_ES_EP_EffectParticleBottom < u_xlat1.x) ? (u_xlat8.x) : (u_xlat1.x));
                 //u_xlat1.yz bug
                 // color.xyz = u_xlat16_6.xyz;
 
                 u_xlat1.xzw = (u_xlat16_6.xyz / u_xlat1.xxx);
                 u_xlat1.xyz = (u_xlat8.xxx * u_xlat1.xzw);
+
+
                 color.rgb = u_xlat1.xyz;
                 return color;
             }

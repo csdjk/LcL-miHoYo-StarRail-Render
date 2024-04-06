@@ -11,10 +11,10 @@ Shader "LcL/ToonFace"
         [NoScaleOffset]_FaceMap ("FaceMap(R-Outline,G-AO,B-Specular,A-RampLevel)", 2D) = "white" { }
 
         [Foldout()]_EMISSION ("Emission", float) = 0
-        _EmissionThreshold ("Emission Threshold", Range(0, 1)) = 0.5
+        _EmissionThreshold ("Emission Threshold", Range(0, 1)) = 0.8
         _mBloomIntensity0 ("BloomIntensity0", Range(0, 1)) = 0.3
         _mBloomIntensity1 ("BloomIntensity1", Range(0, 1)) = 0.3
-        [FoldoutEnd]_EmissionIntensity ("Emission Intensity", Range(0, 10)) = 3
+        [FoldoutEnd]_EmissionIntensity ("Emission Intensity", Range(0, 10)) = 1
 
 
         [Foldout]_Shadow ("Shadow", float) = 0
@@ -51,6 +51,7 @@ Shader "LcL/ToonFace"
         _ES_LevelShadow ("ES Level Shadow", Range(0, 1)) = 0
 
         [Toggle(_ES_LEVEL_ADJUST_ON)] _ES_LEVEL_ADJUST_ON ("Level Adjust ON", float) = 1
+        _NewLocalLightStrength ("New Local Light Strength", Vector) = (0, 0, 0, 0)
         _CharacterLocalMainLightDark ("CharacterLocalMainLightDark", Vector) = (0, 0, 0)
         _CharacterLocalMainLightDark1 ("CharacterLocalMainLightDark1", Vector) = (0, 0, 0)
         _CharacterLocalMainLightColor1 ("CharacterLocalMainLightColor1", Color) = (1, 1, 1, 1)
@@ -308,6 +309,7 @@ Shader "LcL/ToonFace"
 
                 Light light = GetMainLight();
                 float3 L = light.direction;
+                float3 lightColor = light.color;
                 float shadowAtten = light.shadowAttenuation;
                 float NdotV = dot(normalWS, viewDirWS);
 
@@ -337,6 +339,7 @@ Shader "LcL/ToonFace"
                 float specular = pow(noseSP.x, noseSP.y);
                 specular = min(specular, 1.0);
                 specular = specular * faceMap.z;
+
                 float noseLineMask = specular > 0.1 ? 1 : 0;
                 float3 noseColor = lerp(albedo.rgb, _NoseLineColor.rgb, noseLineMask);
                 finalColor = noseColor;
@@ -345,7 +348,7 @@ Shader "LcL/ToonFace"
                 //--------------------------------
 
                 float3 eyeBaseColor = lerp(_EyeBaseShadowColor, 1, vertexColor.x) * _BaseColor.rgb;
-                finalColor = finalColor * eyeBaseColor;
+                finalColor = finalColor * eyeBaseColor * lightColor;
 
                 //Emission------------------
                 half isEmission = _EmissionThreshold < albedo.w;
