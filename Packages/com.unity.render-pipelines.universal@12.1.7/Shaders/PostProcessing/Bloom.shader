@@ -116,9 +116,7 @@ Shader "Hidden/Universal Render Pipeline/Bloom"
         float2 uv = UnityStereoTransformScreenSpaceTex(input.uv);
         half3 color = SAMPLE_TEXTURE2D_X(_SourceTex, sampler_LinearClamp, uv).xyz;
 
-        float3 threshold;
-        threshold.xy = 1 - float2(_BloomR, _BloomG);
-        threshold.z = 1 - _BloomB;
+        float3 threshold = 1 - float3(_BloomR, _BloomG, _BloomB);
         threshold = threshold * Threshold;
         color.rgb = color.rgb - threshold;
 
@@ -193,14 +191,10 @@ Shader "Hidden/Universal Render Pipeline/Bloom"
     half4 FragCombine(Varyings input) : SV_Target
     {
         UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
-
-
-
         float4 bloom0 = SAMPLE_TEXTURE2D_X(_Bloom_Texture0, sampler_LinearClamp, input.uv);
         float4 bloom1 = SAMPLE_TEXTURE2D_X(_Bloom_Texture1, sampler_LinearClamp, input.uv);
         float4 bloom2 = SAMPLE_TEXTURE2D_X(_Bloom_Texture2, sampler_LinearClamp, input.uv);
         float4 bloom3 = SAMPLE_TEXTURE2D_X(_Bloom_Texture3, sampler_LinearClamp, input.uv);
-
         return bloom0 + bloom1 + bloom2 + bloom3;
     }
     ENDHLSL
