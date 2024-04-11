@@ -368,19 +368,18 @@ Shader "LcL/ToonFace"
                 float dist = distance(input.positionWS, GetCameraPositionWS());
                 bool distRange = dist > 5.0;
 
-
                 bool4 u_xlatb26 = (float4(0.0, 0.0, 0.1, 0.1) < faceMap.xxxx);
                 float2 eyeMask = u_xlatb26.z ? float2(1.0, 0.0) : float2(0.0, 1.0);
 
                 float3 dir = (u_xlatb26.z && faceMap.x < 0.8) ? float3(1.0, -1.0, 0.5) : float3(0, 0, 0);
                 float eye = eyeMask.x + dir.y + dir.z;
 
+
                 float eyeShadow = smoothstep(_EyeShadowAngleMin - 0.36, _EyeShadowMaxAngle, UdotL);
                 eyeShadow = lerp(1, eyeShadow * eye, eye);
 
                 float3 eyeShadowColor = lerp(_ShadowColor.xyz, _EyeShadowColor.xyz, eyeMask.xxx);
                 float3 localLightDark1 = lerp(1, _CharacterLocalMainLightDark1.xyz, _NewLocalLightStrength.zzz);
-
                 float3 eyeColor = eyeShadowColor * localLightDark1;
 
                 float3 darkColor = lerp(eyeColor, 1, eyeShadow * faceShadow);
@@ -426,60 +425,6 @@ Shader "LcL/ToonFace"
                 finalColor.rgb = MixFog(finalColor.rgb, input.fogFactorAndVertexLight.x);
 
                 return half4(finalColor, 1);
-
-                // // ---------------------------------------------------------
-                // //渐变---------------------------------------------------------
-                // //从上到下渐变mask(0-1), 角色世界坐标在y=0的位置
-                // float heightLerpBottom = max(_ES_HeightLerpBottom, 0.001);
-                // float heightLerp01 = 1 - smoothstep(_CharaWorldSpaceOffset.y,
-                //                     heightLerpBottom + _CharaWorldSpaceOffset.y,
-                //                     input.positionWS.y);
-                //
-                //
-                // //从上到下渐变mask(1-0), 角色世界坐标在y=0的位置
-                // float height = input.positionWS.y - _CharaWorldSpaceOffset.y;
-                // height = height - _ES_HeightLerpTop;
-                // height = height + height;
-                // float heightLerp10 = smoothstep(0, 1, height);
-                //
-                // // return half4(heightLerp10.xxx, 1);
-                //
-                // float heightMask = saturate(1 - heightLerp01 - heightLerp10);
-                //
-                //
-                // half3 heightBottomColor = heightLerp01 * _ES_HeightLerpBottomColor.xyz;
-                // half3 heightMiddleColor = heightMask.xxx * _ES_HeightLerpMiddleColor.xyz;
-                // heightMiddleColor = heightMiddleColor * _ES_HeightLerpMiddleColor.www;
-                // heightMiddleColor = heightBottomColor * _ES_HeightLerpBottomColor.www + heightMiddleColor;
-                // half3 heightTopColor = heightLerp10 * _ES_HeightLerpTopColor.xyz;
-                // heightTopColor = heightTopColor * _ES_HeightLerpTopColor.www + heightMiddleColor;
-                // heightTopColor = saturate(heightTopColor);
-                //
-                //
-                // color = heightTopColor * color;
-                // color = color + color;
-                //
-                //
-                // #ifdef _USE_MATERIAL_VALUES_LUT
-                //
-                //     packuv = float3(rampLevel.x, 6, 7);
-                //     materialLUT.x = LOAD_TEXTURE2D(_MaterialValuesPackLUT, packuv.xy).z;
-                //     materialLUT2 = LOAD_TEXTURE2D(_MaterialValuesPackLUT, packuv.xz).xyz;
-                //     float bloomIntensity = materialLUT.x;
-                //     float3 bloomColor = materialLUT2;
-                //
-                // #else
-                // float bloomIntensity = 1;
-                // float3 bloomColor = 1;
-                // #endif
-                //
-                // color = color * (bloomIntensity * bloomColor + 1);
-                //
-                // color = color - prevPassColor + prevPassColor;
-
-                // color.rgb = MixFog(color.rgb, inputData.fogCoord);
-                // return half4(color.rgb, 1);
-                // return 1;
             }
             ENDHLSL
         }

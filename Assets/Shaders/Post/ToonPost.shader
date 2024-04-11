@@ -181,11 +181,7 @@ Shader "Hidden/LcL/ToonPost"
         float3 inputLutSpace = saturate(LinearToLogC(color));
         float3 outLut = ApplyLut2D(TEXTURE2D_ARGS(_UserLut, sampler_LinearClamp), inputLutSpace, UserLutParams);
         color = lerp(color, outLut, UserLutContribution);
-        
 
-        //    float3 inputLutSpace = saturate(LinearToLogC(color));
-        //     color = ApplyLut2D(TEXTURE2D_ARGS(_InternalLut, sampler_LinearClamp), inputLutSpace, LutParams);
-        
 
         float4 finalColor;
         //最后的FinalPost 做了LinearToSRGB, 这里就不需要做了

@@ -96,12 +96,12 @@ Shader "LcL/GLSLTest"
 
                 // output.screenUV = ComputeScreenPos(positionInputs.positionCS);
 
-                // VertexNormalInputs normalInputs = GetVertexNormalInputs(input.normalOS, input.tangentOS);
+                VertexNormalInputs normalInputs = GetVertexNormalInputs(input.normalOS, input.tangentOS);
                 // output.normalWS = normalInputs.normalWS;
 
                 // output.tangentWS = TransformObjectToWorldDir(input.tangentOS,true);
-                // output.tangentWS = normalInputs.tangentWS;
-                // output.bitangentWS = normalInputs.bitangentWS;
+                output.tangentWS = normalInputs.tangentWS;
+                output.bitangentWS = normalInputs.bitangentWS;
 
 
                 // float3 normalDir = normalize(input.normalOS);
@@ -116,7 +116,7 @@ Shader "LcL/GLSLTest"
 
                 output.positionCS = positionInputs.positionCS;
 
-                output.positionWS = mul(UNITY_MATRIX_P, positionInputs.positionWS);
+                // output.positionWS = mul(UNITY_MATRIX_P, positionInputs.positionWS);
                 return output;
             }
 
@@ -124,7 +124,7 @@ Shader "LcL/GLSLTest"
             half4 frag(Varyings input, half facing : VFACE) : SV_Target
             {
                 float4 color = 0;
-                // float2 uv = input.positionCS.xy / _ScaledScreenParams.xy;
+                float2 uv = input.positionCS.xy / _ScaledScreenParams.xy;
 
                 // float3 baseMap = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
                 // float4 uv = float4(_Test, 1, 0,0);
@@ -156,6 +156,7 @@ Shader "LcL/GLSLTest"
                 // color.r = SampleSceneDepth(uv);
                 // color.r = Linear01Depth(color.r, _ZBufferParams);
 
+                // color.r = LinearEyeDepth(color.r, _ZBufferParams);
 
                 // color = length(input.normalWS);
 
@@ -201,8 +202,7 @@ Shader "LcL/GLSLTest"
                 // color.r = step(0.1, _Test0);
 
 
-                float3 view = normalize(input.viewDirWS);
-
+                // float3 view = normalize(input.viewDirWS);
 
 
                 // color.rgb = TransformWorldToObjectDir(view);
@@ -210,7 +210,15 @@ Shader "LcL/GLSLTest"
 
 
                 // color.rgb = TransformWorldToObject(view);
-                color.rgb = mul(UNITY_MATRIX_I_M, float4(view, 1)).xyz;
+                // color.rgb = mul(UNITY_MATRIX_I_M, float4(view, 1)).xyz;
+
+
+                // color.rgb = cross(input.bitangentWS,input.tangentWS);
+
+                // color.g = sign(input.bitangentWS.g);
+
+
+                color.rgb = reflect(input.tangentWS, input.bitangentWS);
 
                 return color;
             }

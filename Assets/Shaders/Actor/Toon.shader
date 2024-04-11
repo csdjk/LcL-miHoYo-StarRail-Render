@@ -58,7 +58,7 @@ Shader "LcL/ToonBody"
         _ES_RimShadowColor ("ES Rim Shadow Color", Color) = (1.00, 1.00, 1.00, 0.50196)
         [FoldoutEnd]_ES_RimShadowIntensity ("ES Rim Shadow Intensity", Range(0, 3)) = 1
 
-        [Foldout(_DEPTH_RIM_LIGHT)]_DEPTH_RIM_LIGHT ("Depth Rim Light", float) = 1
+        [Foldout(_DEPTH_RIM_LIGHT)]_DEPTH_RIM_LIGHT ("Depth Rim Light", float) = 0
         _RimLightMode ("Rim Light Mode", Range(0, 1)) = 1
         _RimLightColor ("Rim Light Color", Color) = (1, 1, 1, 1)
         _RimLightWidth ("Rim Light Width", Range(0, 0.01)) = 0.002
@@ -392,6 +392,7 @@ Shader "LcL/ToonBody"
 
                 Light mainLight = GetMainLight(inputData.shadowCoord);
 
+
                 half3 lightColor = mainLight.color;
                 // half3 lightDir = mainLight.direction;
                 // half shadowAtten = mainLight.shadowAttenuation;
@@ -426,16 +427,7 @@ Shader "LcL/ToonBody"
 
                 float characterShadowFactor = min(1, _ES_CharacterShadowFactor * halfLambert);
 
-                float u_xlat54 = 1.0;
-                #ifdef _TOON_HAIR
-                    half maskY = mask.y;
-                #else
-                    half maskY = mask.y * input.color.x;
-                #endif
-
-                maskY = min(maskY, 0.8);
-                maskY = u_xlat54 < 0.1 ? maskY : 1.0;
-
+              
                 //Diffuse Ramp UV
                 half halfLambert2 = halfLambert * 0.85 + 0.15;
                 half2 diffuseRampUV;
@@ -445,13 +437,13 @@ Shader "LcL/ToonBody"
                 #else
                     //y 可以直接取 mask.a , 但是为了容错, 用rampLevel
                     diffuseRampUV.y = (rampLevel * 2 + 1) * 0.0625;
+                    // diffuseRampUV.y = mask.a ;
                 #endif
 
 
                 half3 ramp = SAMPLE_TEXTURE2D(_DiffuseRampMultiTex, sampler_DiffuseRampMultiTex, diffuseRampUV).rgb;
                 half3 rampCool = SAMPLE_TEXTURE2D(_DiffuseCoolRampMultiTex, sampler_DiffuseCoolRampMultiTex,
                 diffuseRampUV).rgb;
-
 
                 float _ES_CharacterToonRampMode = 0;
                 float _CharacterToonRampModeCompensation = 0;
@@ -460,25 +452,21 @@ Shader "LcL/ToonBody"
                 rampMode = clamp(rampMode, 0.0, 1.0);
 
                 float3 rampColor = lerp(ramp.xyz, rampCool.xyz, rampMode);
-                // float3 rampColor = rampCool.xyz - ramp.xyz;
-                // rampColor = rampMode.xxx * rampColor.xyz + ramp.xyz;
 
                 //---------------------------------------------
                 float diffuseShadowMask = diffuseRampUV.x * 1 - 0.8;
-                diffuseShadowMask = diffuseShadowMask.x * 10;
+                diffuseShadowMask = diffuseShadowMask * 10;
                 diffuseShadowMask = 1 - smoothstep(0.0, 1.0, diffuseShadowMask.x);
                 diffuseShadowMask = diffuseShadowMask * _NewLocalLightStrength.z;
-                float3 characterLocalMainLightDark1 = diffuseShadowMask.xxx * (_CharacterLocalMainLightDark1.xyz - 1) +
-                1;
+                float3 characterLocalMainLightDark1 = diffuseShadowMask * (_CharacterLocalMainLightDark1.xyz - 1) + 1;
                 float3 darkColor1 = characterLocalMainLightDark1 * rampColor;
 
-                float3 characterLocalMainLightDark = diffuseShadowMask.xxx * (_CharacterLocalMainLightDark.xyz - 1) + 1;
+                float3 characterLocalMainLightDark = diffuseShadowMask * (_CharacterLocalMainLightDark.xyz - 1) + 1;
                 float3 darkColor = characterLocalMainLightDark * rampColor;
 
                 float skinMask = round(rampLevel);
                 darkColor = skinMask == 0.0 ? darkColor1 : darkColor;
 
-                // u_xlat16_20.x = dot(darkColor, float3(1, 1, 1));
                 //----------------Ramp Diffuse----------------
                 float isSkin = skinMask == 0.0 ? 0 : 1;
 
@@ -518,8 +506,8 @@ Shader "LcL/ToonBody"
                 //
                 levelShadowColor = 2.9 < diffuseMask ? levelHightLightColor : levelShadowColor;
                 // levelShadowColor = 0.5 < _ES_LEVEL_ADJUST_ON ? levelShadowColor : darkColor;
+                // return half4(levelShadowColor,1);
 
-                // return half4(levelShadowColor, 1);
 
                 levelShadowColor = levelShadowColor * shadowAtten;
                 levelShadowColor = levelShadowColor * albedo;
@@ -530,12 +518,10 @@ Shader "LcL/ToonBody"
                     float3 packuv = float3(rampLevel.x, 5, 6);
                     float3 materialLUT = LOAD_TEXTURE2D(_MaterialValuesPackLUT, packuv.xy);
                     float3 materialLUT2 = LOAD_TEXTURE2D(_MaterialValuesPackLUT, packuv.xz);
-
                     float3 rimShadowColor = materialLUT;
                     float rimShadowWidth = materialLUT2.x;
                     float rimShadowFeather = materialLUT2.y;
                 #else
-
                     float3 rimShadowColor = _RimShadowColor.rgb;
                     float rimShadowWidth = _RimShadowWidth;
                     float rimShadowFeather = _RimShadowFeather;
@@ -559,7 +545,7 @@ Shader "LcL/ToonBody"
                 //-----------------------------------------------------------------
                 half3 prevPassColor = levelShadowColor * rimShadowColor;
 
-                // return half4(levelShadowColor, 1);
+                // return half4(prevPassColor, 1);
 
                 //-----------------------------------------Pass 2-------------------------
 
@@ -583,16 +569,14 @@ Shader "LcL/ToonBody"
                 #endif
 
                 float specular = pow(max(NdotH, 0.001), specularShininess);
-
-                float3 SPColor = _ES_SPColor.xyz - 1;
-                SPColor = _ES_SPColor.www * SPColor + 1.0;
+                float3 SPColor = lerp(1, _ES_SPColor.xyz, _ES_SPColor.www);
                 SPColor = SPColor * _ES_SPIntensity;
                 specularColor = specularColor * SPColor;
                 //-----------------------------------------
                 specularRoughness = max(specularRoughness, 0.001);
+                // return half4(specular.xxx, 1);
 
                 float invMaskZ = 1 - mask.z;
-
                 #ifdef _TOON_HAIR
                     half shadowValue = dot(halfLambert, shadowAO) * shadowAtten;
                     float specularShadow = _SpecularShadowOffset < shadowValue ? 1.0 : _SpecularShadowIntensity;
@@ -615,6 +599,7 @@ Shader "LcL/ToonBody"
 
                 half3 emissionColor = lerp(prevPassColor, albedo.xyz * _EmissionIntensity, emissionFactor);
                 //-----------------------------------------
+                // return half4(emissionColor, 1);
 
 
                 //Fresnel---------------------------------
@@ -624,11 +609,10 @@ Shader "LcL/ToonBody"
                 half3 fresnelColor = _FresnelColor.xyz * fresnel * _FresnelColorStrength;
                 fresnelColor = max(fresnelColor, 0);
                 //-----------------------------------------
+                // return half4(fresnelColor, 1);
 
 
                 //Blend Color-----------------------------------------
-
-                // return half4(fresnelColor.rgb, 1);
                 #ifdef _TOON_HAIR
                     albedo.rgb = albedo.rgb * specularShadow;
                 #endif
@@ -664,16 +648,13 @@ Shader "LcL/ToonBody"
                     rimColor = rimColor * _RimLightIntensity;
                     color = lerp(color, rimColor, rimLight);
                 }
-
                 // ---------------------------------------------------------
 
 
                 //渐变---------------------------------------------------------
                 //从上到下渐变mask(0-1), 角色世界坐标在y=0的位置
-                float heightLerpBottom = max(_ES_HeightLerpBottom, 0.001);
-                float heightLerp01 = 1 - smoothstep(_CharaWorldSpaceOffset.y,
-                heightLerpBottom + _CharaWorldSpaceOffset.y,
-                input.positionWS.y);
+                float heightLerpBottom = max(_ES_HeightLerpBottom, 0.001) + _CharaWorldSpaceOffset.y;
+                float heightLerp01 = 1 - smoothstep(_CharaWorldSpaceOffset.y, heightLerpBottom, input.positionWS.y);
 
                 //从上到下渐变mask(1-0), 角色世界坐标在y=0的位置
                 float height = input.positionWS.y - _CharaWorldSpaceOffset.y;
@@ -681,10 +662,7 @@ Shader "LcL/ToonBody"
                 height = height + height;
                 float heightLerp10 = smoothstep(0, 1, height);
 
-                // return half4(heightLerp10.xxx, 1);
-
                 float heightMask = saturate(1 - heightLerp01 - heightLerp10);
-
 
                 half3 heightBottomColor = heightLerp01 * _ES_HeightLerpBottomColor.xyz;
                 half3 heightMiddleColor = heightMask.xxx * _ES_HeightLerpMiddleColor.xyz;
@@ -693,7 +671,6 @@ Shader "LcL/ToonBody"
                 half3 heightTopColor = heightLerp10 * _ES_HeightLerpTopColor.xyz;
                 heightTopColor = heightTopColor * _ES_HeightLerpTopColor.www + heightMiddleColor;
                 heightTopColor = saturate(heightTopColor);
-
 
                 color = heightTopColor * color;
                 color = color + color;

@@ -412,7 +412,6 @@ void main(){
     (u_xlat16_6.x = inversesqrt(u_xlat16_6.x));
     (u_xlat16_8.xyz = (u_xlat16_6.xxx * vs_TEXCOORD3.xyz));
     //-----------------
-
     (u_xlat16_6.x = (((((gl_FrontFacing) ? (4294967295u) : (0u)) != 0u)) ? (1.0) : (-1.0)));
     (u_xlat16_8.xyz = (u_xlat16_6.xxx * u_xlat16_8.xyz));
     //u_xlat16_6 = NdotV
@@ -431,13 +430,9 @@ void main(){
         (u_xlat10.xyz = texelFetch(_MaterialValuesPackLUT, ivec2(u_xlatu9.xw), int(u_xlatu9.w)).xyz);
         (u_xlat9.xyz = texelFetch(_MaterialValuesPackLUT, ivec2(u_xlatu9.xy), int(u_xlatu9.w)).xyz);
         (u_xlat16_11.xyz = u_xlat10.xyz);
-
         (u_xlat16_32 = u_xlat9.y);
         (u_xlat16_46 = u_xlat9.z);
         (u_xlat16_47 = u_xlat9.x);
-
-        // (u_xlat9.xyz = texelFetch(_MaterialValuesPackLUT, ivec2(u_xlatu9.x,1), int(u_xlatu9.w)).xyz);
-        // debugColor = u_xlat9.xxx*0.1;
     }
     else
     {
@@ -446,13 +441,11 @@ void main(){
         (u_xlat16_46 = _SpecularIntensity0);
         (u_xlat16_47 = _SpecularShininess0);
     }
-
     //Specular?
     (u_xlat16_12.xyz = (_ES_SPColor.xyz + vec3(-1.0, -1.0, -1.0)));
     (u_xlat16_12.xyz = ((_ES_SPColor.www * u_xlat16_12.xyz) + vec3(1.0, 1.0, 1.0)));
     (u_xlat16_12.xyz = (u_xlat16_12.xyz * vec3(_ES_SPIntensity)));
     (u_xlat16_11.xyz = (u_xlat16_11.xyz * u_xlat16_12.xyz));
-
     //u_xlat16_8 = Normal, u_xlat16_7 = HalfVector
     //u_xlat16_7.x = NdotH
     (u_xlat16_7.x = dot(u_xlat16_8.xyz, u_xlat16_7.xyz));
@@ -462,7 +455,6 @@ void main(){
     (u_xlat16_7.x = (u_xlat16_7.x * u_xlat16_47));
     (u_xlat16_7.x = exp2(u_xlat16_7.x));
     //-----------------
-
     //u_xlat16_32 = PackLUT.y = _SpecularRoughness0
     (u_xlat16_32 = max(u_xlat16_32, 0.001));
     //u_xlat16_2 = LightMap, u_xlat16_3 = MainTex, u_xlat4 = Albedo
@@ -470,7 +462,6 @@ void main(){
     (u_xlat16_20 = ((-u_xlat16_2.z) + 1.0));
     //u_xlat16_32 = = PackLUT.x
     //u_xlat16_32 = PackLUT.y = _SpecularRoughness0
-
     (u_xlat16_33.x = ((-u_xlat16_32) + u_xlat16_20));
     (u_xlat16_32 = (u_xlat16_32 + u_xlat16_20));
     //u_xlat26.x == screenShadow
@@ -592,7 +583,6 @@ void main(){
         (u_xlat2.x = (u_xlat2.x * 0.30000001));
         (u_xlat15.xyz = (((-u_xlat16_11.xyz) * vec3(0.5, 0.5, 0.5)) + _CharacterLocalMainLightColor1.xyz));
         (u_xlat2.xyz = ((u_xlat2.xxx * u_xlat15.xyz) + u_xlat16_12.xyz));
-    debugColor = u_xlat2.xyz;
 
         (u_xlat16_18.x = (u_xlat26.x * u_xlat16_18.x));
 
@@ -662,7 +652,7 @@ void main(){
         // lerp(u_xlat16_7.xyz,u_xlat16_8.xyz*_Rimintensity,u_xlat16_18.x)
         (u_xlat16_12.xyz = ((u_xlat16_8.xyz * vec3(_Rimintensity)) + (-u_xlat16_7.xyz)));
         (u_xlat16_12.xyz = ((u_xlat16_18.xxx * u_xlat16_12.xyz) + u_xlat16_7.xyz));
-    debugColor =u_xlat16_12.xyz;
+    // debugColor =u_xlat16_12.xyz;
 
         (u_xlat16_11.xyz = ((u_xlat16_11.xyz * vec3(vec3(_ES_RimLightAddMode, _ES_RimLightAddMode, _ES_RimLightAddMode))) + u_xlat16_12.xyz));
         (u_xlat16_31 = max(u_xlat16_6.x, 0.001));
@@ -702,7 +692,6 @@ void main(){
     (u_xlat13 = (u_xlat13 * u_xlat13));
     (u_xlat13 = (((-u_xlat26.x) * u_xlat13) + 1.0));
     //u_xlat13 = 从上到下渐变mask(0-1)
-//    debugColor = vs_TEXCOORD2.yyy;
 
     //-----------------
     (u_xlat0.x = (u_xlat0.x + (-_ES_HeightLerpTop)));
@@ -717,8 +706,6 @@ void main(){
 
     (u_xlat16_18.x = ((-u_xlat13) + 1.0));
     (u_xlat16_18.x = (((-u_xlat26.x) * u_xlat0.x) + u_xlat16_18.x));
-
-
     //u_xlat16_18.x = (1-u_xlat13-u_xlat40)中间部分为1
     //-----------------
     (u_xlat16_18.x = clamp(u_xlat16_18.x, 0.0, 1.0));

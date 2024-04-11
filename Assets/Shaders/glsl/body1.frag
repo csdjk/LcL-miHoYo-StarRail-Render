@@ -399,8 +399,8 @@ float u_xlat16_56;
 float u_xlat16_67;
 void main(){
     vec3 debugColor = vec3(0.0, 0.0, 0.0);
-
     vec4 hlslcc_FragCoord = vec4(gl_FragCoord.xyz, (1.0 / gl_FragCoord.w));
+    //u_xlat0.xyz = Albedo
     (u_xlat16_0.xyz = texture(_MainTex, vs_TEXCOORD0.xy).xyz);
     (u_xlat0.xyz = (u_xlat16_0.xyz * _Color.xyz));
 
@@ -586,7 +586,6 @@ void main(){
 //u_xlat16_56 = NdotL
     (u_xlat16_56 = dot(u_xlat16_15.xyz, u_xlat16_13.xyz));
 //    debugColor = vec4(u_xlat16_13.xyz, 1.0);
-
     //todo: rim light---------------------------
     (u_xlat16_13.xyz = (u_xlat3.xyz + (-_RimShadowOffset.xyz)));
     (u_xlat16_67 = dot(u_xlat16_13.xyz, u_xlat16_13.xyz));
@@ -597,7 +596,7 @@ void main(){
     (u_xlat16_13.x = clamp(u_xlat16_13.x, 0.0, 1.0));
     // ----------------------------------------
 
-    //todo: lightTex.y (outline)
+    //todo: lightTex.y
     (u_xlat16_31.x = (u_xlat16_1.x + u_xlat16_1.x));
     (u_xlat16_31.x = (u_xlat16_31.x * vs_COLOR0.x));
     //todo:u_xlat16_56 is half lambert
@@ -641,8 +640,8 @@ void main(){
 
     (u_xlat16_31.x = (_ES_CharacterToonRampMode + (-_CharacterToonRampModeCompensation)));
     (u_xlat16_31.x = clamp(u_xlat16_31.x, 0.0, 1.0));
+//    rampColor = u_xlat16_31 = lerp(u_xlat16_1, u_xlat16_3, u_xlat16_31)
     (u_xlat16_14.xyz = ((-u_xlat16_1.xyz) + u_xlat16_3.xyz));
-//    rampColor
     (u_xlat16_31.xyz = ((u_xlat16_31.xxx * u_xlat16_14.xyz) + u_xlat16_1.xyz));
     //-----------Ramp-----------------
 //    debugColor = vec4(u_xlat16_20.xxx, 1.0);
@@ -690,12 +689,9 @@ void main(){
     (u_xlat16_14.xyz = (_ES_LevelSkinLightColor.www * _ES_LevelSkinLightColor.xyz));
     (u_xlat16_14.xyz = (u_xlat16_14.xyz + u_xlat16_14.xyz));
 
-// debugColor = u_xlat16_14.xyz;
-
     (u_xlat16_16.xyz = (_ES_LevelHighLightColor.www * _ES_LevelHighLightColor.xyz));
     (u_xlat16_16.xyz = ((u_xlat16_16.xyz * vec3(2.0, 2.0, 2.0)) + (-u_xlat16_14.xyz)));
     (u_xlat16_14.xyz = ((u_xlat16_20.xxx * u_xlat16_16.xyz) + u_xlat16_14.xyz));
-
 
     //levelShadowColor = lerp(levelSkinShadowColor, levelShadowColor * 2, isSkin);
     (u_xlat16_16.xyz = (_ES_LevelSkinShadowColor.www * _ES_LevelSkinShadowColor.xyz));
@@ -703,8 +699,6 @@ void main(){
     (u_xlat16_17.xyz = (_ES_LevelShadowColor.www * _ES_LevelShadowColor.xyz));
     (u_xlat16_17.xyz = ((u_xlat16_17.xyz * vec3(2.0, 2.0, 2.0)) + (-u_xlat16_16.xyz)));
     (u_xlat16_16.xyz = ((u_xlat16_20.xxx * u_xlat16_17.xyz) + u_xlat16_16.xyz));
-
-
 //todo:rampDiffuse
     (u_xlat16_17.xyz = (u_xlat16_31.xyz + (-vec3(vec3(_ES_LevelMid, _ES_LevelMid, _ES_LevelMid)))));
     (u_xlat16_20.xz = ((-vec2(_ES_LevelMid, _ES_LevelShadow)) + vec2(_ES_LevelHighLight, _ES_LevelMid)));
@@ -713,7 +707,6 @@ void main(){
     (u_xlat16_17.xyz = clamp(u_xlat16_17.xyz, 0.0, 1.0));
 
     (u_xlat16_14.xyz = (u_xlat16_14.xyz * u_xlat16_17.xyz));
-
     //finalColor u_xlat16_14
 //todo:rampDiffuse2
     (u_xlat16_17.xyz = ((-u_xlat16_31.xyz) + vec3(vec3(_ES_LevelMid, _ES_LevelMid, _ES_LevelMid))));
@@ -810,9 +803,7 @@ void main(){
     }
     (u_xlat16_15.xyz = (_ES_RimShadowColor.www * _ES_RimShadowColor.xyz));
     (u_xlat16_31.xyz = (u_xlat16_31.xyz * u_xlat16_15.xyz));
-
-
-//rimLight
+//Rim Shadow light----------------------------
     (u_xlat16_13.x = ((-u_xlat16_13.x) + 1.0));
     (u_xlat16_13.x = max(u_xlat16_13.x, 0.001));
     (u_xlat16_13.x = log2(u_xlat16_13.x));

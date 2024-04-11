@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: FaceHair
-  m_Shader: {fileID: 4800000, guid: 0d58184337dadcc4dbdfeab8e10b5031, type: 3}
+  m_Shader: {fileID: 4800000, guid: e67a057497f39db4a89da2cd6a899c18, type: 3}
   m_ValidKeywords:
   - _SHOWVALUE_TEXTURE
   m_InvalidKeywords:

@@ -127,10 +127,7 @@ Shader "LcL/ToonPlane"
                 float2 uv = input.uv;
                 float2 screenUV = input.positionCS / _ScaledScreenParams.xy;
                 float4 vertexColor = input.color;
-
-
                 float4 finalColor = 0;
-
 
                 float3 viewDirWS = normalize(input.viewDirWS);
 
@@ -146,16 +143,8 @@ Shader "LcL/ToonPlane"
                 rotatedViewDir.y = viewDirOS.y;
                 rotatedViewDir.z = sinNegAngle * viewDirOS.x + viewDirOS.z * cosAngle;
 
-                float3 addReflectionColor = SAMPLE_TEXTURECUBE_LOD(_AdditionalReflectionCube,
-                sampler_AdditionalReflectionCube, rotatedViewDir,
-                _AdditionalReflectionCubeMip).xyz;
-
-                // addReflectionColor = Gamma20ToLinear(addReflectionColor);
-
-                // return half4(addReflectionColor,1);
-
+                float3 addReflectionColor = SAMPLE_TEXTURECUBE_LOD(_AdditionalReflectionCube, sampler_AdditionalReflectionCube, rotatedViewDir, _AdditionalReflectionCubeMip).xyz;
                 addReflectionColor = addReflectionColor * _AdditionalReflectionColor.xyz;
-
 
                 float3 normalWS = normalize(input.normalWS);
 
@@ -165,8 +154,7 @@ Shader "LcL/ToonPlane"
 
                 float2 bottomUV = TRANSFORM_TEX(uv, _BottomTex);
                 bottomUV = _Time.yy * _MainSpeed.xy * _BottomCorrection + bottomUV;
-                float3 bottomColor = SAMPLE_TEXTURE2D(_BottomTex, sampler_BottomTex,
-                viewDirWS.xz * _ViewOffset +bottomUV).xyz;
+                float3 bottomColor = SAMPLE_TEXTURE2D(_BottomTex, sampler_BottomTex, viewDirWS.xz * _ViewOffset +bottomUV).xyz;
 
 
                 float2 baseUV = TRANSFORM_TEX(uv, _BaseTex);
@@ -186,10 +174,6 @@ Shader "LcL/ToonPlane"
 
                 float3 reflectionColor = SAMPLE_TEXTURE2D(_PlanarReflectionTexture, sampler_PlanarReflectionTexture,
                 screenUV).xyz;
-
-                // reflectionColor = LinearToGamma20(reflectionColor);
-                // reflectionColor = Gamma20ToLinear(reflectionColor);
-
 
                 // blend color
                 float3 blendColor = reflectionMask * reflectionColor + rimColor;
