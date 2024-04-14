@@ -188,7 +188,7 @@ Material:
     - _ReceiveShadows: 1
     - _RenderType: 0
     - _Rim: 0
-    - _RimLightIntensity: 3
+    - _RimLightIntensity: 0.6
     - _RimLightMode: 1
     - _RimLightSmoothness: 0
     - _RimLightThreshold: 1

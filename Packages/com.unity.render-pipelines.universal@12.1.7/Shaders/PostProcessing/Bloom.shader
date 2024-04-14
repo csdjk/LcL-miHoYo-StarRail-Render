@@ -194,8 +194,9 @@ Shader "Hidden/Universal Render Pipeline/Bloom"
         float4 bloom0 = SAMPLE_TEXTURE2D_X(_Bloom_Texture0, sampler_LinearClamp, input.uv);
         float4 bloom1 = SAMPLE_TEXTURE2D_X(_Bloom_Texture1, sampler_LinearClamp, input.uv);
         float4 bloom2 = SAMPLE_TEXTURE2D_X(_Bloom_Texture2, sampler_LinearClamp, input.uv);
-        float4 bloom3 = SAMPLE_TEXTURE2D_X(_Bloom_Texture3, sampler_LinearClamp, input.uv);
-        return bloom0 + bloom1 + bloom2 + bloom3;
+        return bloom0 + bloom1 + bloom2;
+        // float4 bloom3 = SAMPLE_TEXTURE2D_X(_Bloom_Texture3, sampler_LinearClamp, input.uv);
+        // return bloom0 + bloom1 + bloom2 + bloom3;
     }
     ENDHLSL
 

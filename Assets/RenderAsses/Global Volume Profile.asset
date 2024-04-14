@@ -21,10 +21,10 @@ MonoBehaviour:
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.00132
+    m_Value: 0.121
   smoothness:
     m_OverrideState: 1
-    m_Value: 0.01
+    m_Value: 0.764
   rounded:
     m_OverrideState: 0
     m_Value: 0
@@ -59,10 +59,10 @@ MonoBehaviour:
   active: 1
   threshold:
     m_OverrideState: 1
-    m_Value: 0.87
+    m_Value: 0.83
   intensity:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0.8
   scatter:
     m_OverrideState: 0
     m_Value: 0.7
@@ -145,7 +145,7 @@ MonoBehaviour:
   active: 1
   texture:
     m_OverrideState: 1
-    m_Value: {fileID: 2800000, guid: 2e94573bb8a6ceb4cb6b6c7d66927ca3, type: 3}
+    m_Value: {fileID: 2800000, guid: d19377f123c08c943b1ff77a4c5e5f9e, type: 3}
     dimension: 1
   contribution:
     m_OverrideState: 1

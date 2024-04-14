@@ -436,13 +436,12 @@ Shader "LcL/ToonFace"
                 "LightMode" = "ToonOutlineLit"
             }
             Offset [_OffsetFactor], 0
-            Stencil
-            {
-                Ref 1
-                Comp NotEqual
-            }
+            // Stencil
+            // {
+            //     Ref 1
+            //     Comp NotEqual
+            // }
             Cull Front
-            //ZWrite Off
 
             HLSLPROGRAM
             #define _TOON_HAIR

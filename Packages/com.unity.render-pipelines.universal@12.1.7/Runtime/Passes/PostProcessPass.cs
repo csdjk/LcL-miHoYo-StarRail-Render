@@ -1178,7 +1178,7 @@ namespace UnityEngine.Rendering.Universal.Internal
 
             //todo:Toon
             //只合并4张RT
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 3; i++)
             {
                 if (i < mipCount)
                 {

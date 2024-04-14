@@ -180,7 +180,7 @@ Material:
     - _NoseLine_FoldoutState: 1
     - _OcclusionPower: 1
     - _OcclusionStrength: 1
-    - _OffsetFactor: -0.3
+    - _OffsetFactor: 3.81
     - _OffsetUnits: 0
     - _OutlineColorIntensity: 1
     - _OutlineExtdMax: 18.16

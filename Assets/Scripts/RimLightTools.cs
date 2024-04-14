@@ -7,6 +7,8 @@ using UnityEngine;
 public class RimLightTools : MonoBehaviour
 {
     public bool rimLightOn = false;
+    [Range(0, 1)]
+    public float rimLightIntensity = 1.0f;
 
     private readonly List<Renderer> s_RendererList = new List<Renderer>();
 
@@ -22,6 +24,7 @@ public class RimLightTools : MonoBehaviour
         foreach (var item in s_RendererList)
         {
             item?.sharedMaterial.SetFloat("_DEPTH_RIM_LIGHT", rimLightOn ? 1 : 0);
+            item?.sharedMaterial.SetFloat("_RimLightIntensity", rimLightIntensity);
         }
     }
 }

@@ -161,13 +161,13 @@ Material:
     - _OutlineExtdStart: 6.52
     - _OutlineOffset: 0
     - _OutlineScale: 0.015
-    - _OutlineWidth: 0.03
+    - _OutlineWidth: 0.025
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _RampLevel: 8
     - _ReceiveShadows: 1
     - _RenderType: 0
-    - _RimLightIntensity: 2
+    - _RimLightIntensity: 0.6
     - _RimLightMode: 1
     - _RimLightSmoothness: 0
     - _RimLightThreshold: 1
