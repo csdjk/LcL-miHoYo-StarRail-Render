@@ -64,6 +64,7 @@ Shader "LcL/ToonFace"
         [Toggle()] _UseSelfOutline ("UseSelfOutline", float) = 1
         _OutlineColor ("Outline Color", Color) = (0, 0, 0, 0)
         _OutlineWidth ("Outline Width", Range(0, 0.2)) = 0.005
+     
         _OutlineScale ("Outline Scale", Range(0, 1)) = 0.015
         _OutlineOffset ("Outline Offset", Range(0, 1)) = 0
         _OutlineExtdStart ("Outline Extd Start", Range(0, 10)) = 6.52
@@ -193,7 +194,7 @@ Shader "LcL/ToonFace"
             }
             Stencil
             {
-                Ref 1
+                Ref 2
                 Comp always
                 Pass replace
             }
@@ -436,11 +437,11 @@ Shader "LcL/ToonFace"
                 "LightMode" = "ToonOutlineLit"
             }
             Offset [_OffsetFactor], 0
-            // Stencil
-            // {
-            //     Ref 1
-            //     Comp NotEqual
-            // }
+            Stencil
+            {
+                Ref 2
+                Comp NotEqual
+            }
             Cull Front
 
             HLSLPROGRAM

@@ -101,15 +101,16 @@ Shader "LcL/ToonBody"
         [Toggle()] _UseSelfOutline ("UseSelfOutline", float) = 1
         _OutlineColor ("Outline Color", Color) = (0, 0, 0, 0)
         _OutlineWidth ("Outline Width", Range(0, 0.2)) = 0.005
+        _OutlineColorIntensity ("Outline Color Intensity", Range(0, 1)) = 0.0
+        [ShowIf(_TOON_HAIR, 0)]_ES_OutLineLightedVal ("OutLineLightedVal", Range(0, 1)) = 0
+        [ShowIf(_TOON_HAIR, 0)]_ES_OutLineDarkenVal ("OutLineDarkenVal", Range(0, 1)) = 0.0
+        
         _OutlineScale ("Outline Scale", Range(0, 1)) = 0.015
         _OutlineOffset ("Outline Offset", Range(0, 1)) = 0
         _OutlineExtdStart ("Outline Extd Start", Range(0, 10)) = 6.52
         _OutlineExtdMax ("Outline Extd Max", Range(0, 30)) = 18.16
-        [ShowIf(_TOON_HAIR, 0)]_ES_OutLineLightedVal ("OutLineLightedVal", Range(0, 1)) = 0
-        [ShowIf(_TOON_HAIR, 0)]_ES_OutLineDarkenVal ("OutLineDarkenVal", Range(0, 1)) = 0.0
         [FoldoutEnd]_OffsetFactor ("Offset Factor", Range(-10, 10)) = -0.3
         //    _OffsetUnits ("Offset Units", Range(-10, 10)) = -0.3
-
     }
     SubShader
     {
@@ -427,7 +428,7 @@ Shader "LcL/ToonBody"
 
                 float characterShadowFactor = min(1, _ES_CharacterShadowFactor * halfLambert);
 
-              
+                
                 //Diffuse Ramp UV
                 half halfLambert2 = halfLambert * 0.85 + 0.15;
                 half2 diffuseRampUV;

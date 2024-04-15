@@ -1,0 +1,68 @@
+Name,Value,Byte Offset,Type
+_CascadeShadowSplitSphereRadii,"35.71205, 307.92355, 2176.52026, 30526.07031",,float4
+_CascadeShadowSplitSpheres0,"-5.31125E-07, 1.00, -2.07536, 5.97596",,float4
+_CascadeShadowSplitSpheres1,"-1.81572E-06, 1.00, -16.76943, 17.54775",,float4
+_CascadeShadowSplitSpheres2,"-4.82735E-06, 1.00, -51.21849, 46.65319",,float4
+_CascadeShadowSplitSpheres3,"-0.00002, 1.00, -202.79433, 174.71712",,float4
+_CharacterLocalMainLightColor1,"0.00, 0.00, 0.00, 0.00",,float4
+_CharacterLocalMainLightColor2,"0.00, 0.00, 0.00, 0.00",,float4
+_CharacterLocalMainLightDark,"0.00, 0.00, 0.00, 0.00",,float4
+_CharacterLocalMainLightDark1,"0.00, 0.00, 0.00, 0.00",,float4
+_CharacterLocalMainLightPosition,"-0.29325, 0.43589, 0.85089, 0.00",,float4
+_CustomMainLightDir,"1.00, 1.00, 1.00, 0.00",,float4
+_DisableCharacterLocalLight,"0.00, 0.00",,float2
+_ES_CharacterDisableLocalMainLight,"1.00",,float
+_ES_CharacterShadowFactor,"1.00",,float
+_ES_CharacterToonRampMode,"0.00",,float
+_ES_Indoor,"0.00",,float
+_ES_IndoorCharShadowAsCookie,"0.00",,float
+_ES_LEVEL_ADJUST_ON,"1.00",,float
+_ES_LevelHighLight,"1.00",,float
+_ES_LevelHighLightColor,"1.00, 1.00, 1.00, 0.50",,float4
+_ES_LevelMid,"0.55",,float
+_ES_LevelShadow,"0.00",,float
+_ES_LevelShadowColor,"1.00, 1.00, 1.00, 0.50",,float4
+_ES_LevelSkinLightColor,"1.00, 1.00, 1.00, 0.50",,float4
+_ES_LevelSkinShadowColor,"1.00, 1.00, 1.00, 0.50",,float4
+_ES_MonsterLightDir,"40.00, 160.98418, -2.41484E-06",,float3
+_ES_RimShadowColor,"1.00, 1.00, 1.00, 0.50196",,float4
+_ES_RimShadowIntensity,"1.00",,float
+_MainLightPosition,"-0.29325, 0.43589, 0.85089, 0.00",,float4
+_MainLightShadowParams,"1.00, 1.00, 0.00, 0.00",,float4
+_MainLightShadowmapSize,"0.25, 0.25, 4.00, 4.00",,float4
+_NewLocalLightCharCenter,"0.00, 0.00, 0.00, 0.00",,float4
+_NewLocalLightDir,"0.00, 0.00, 0.00, 0.00",,float4
+_NewLocalLightStrength,"0.00, 0.00, 0.00, 0.00",,float4
+_ObjectSelfShadowmapSize,"0.25, 0.25, 4.00, 4.00",,float4
+_UseSelfShadow,"0.00",,float
+hlslcc_mtx4x4_CharacterSelfShadowMatrix,,,float4[4]
+hlslcc_mtx4x4_CharacterSelfShadowMatrix[0],"1.00, 0.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_CharacterSelfShadowMatrix[1],"0.00, 1.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_CharacterSelfShadowMatrix[2],"0.00, 0.00, 1.00, 0.00",,float4
+hlslcc_mtx4x4_CharacterSelfShadowMatrix[3],"0.00, 0.00, 0.00, 1.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow,,,float4[20]
+hlslcc_mtx4x4_MainLightWorldToShadow[0],"1.00, 0.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[1],"0.00, 1.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[2],"0.00, 0.00, 1.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[3],"0.00, 0.00, 0.00, 1.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[4],"1.00, 0.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[5],"0.00, 1.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[6],"0.00, 0.00, 1.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[7],"0.00, 0.00, 0.00, 1.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[8],"1.00, 0.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[9],"0.00, 1.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[10],"0.00, 0.00, 1.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[11],"0.00, 0.00, 0.00, 1.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[12],"1.00, 0.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[13],"0.00, 1.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[14],"0.00, 0.00, 1.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[15],"0.00, 0.00, 0.00, 1.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[16],"1.00, 0.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[17],"0.00, 1.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[18],"0.00, 0.00, 1.00, 0.00",,float4
+hlslcc_mtx4x4_MainLightWorldToShadow[19],"0.00, 0.00, 0.00, 1.00",,float4
+hlslcc_mtx4x4unity_MatrixV,,,float4[4]
+hlslcc_mtx4x4unity_MatrixV[0],"-0.99455, 0.00, 0.10425, 0.00",,float4
+hlslcc_mtx4x4unity_MatrixV[1],"0.00, 1.00, 0.00, 0.00",,float4
+hlslcc_mtx4x4unity_MatrixV[2],"0.10425, 0.00, 0.99455, 0.00",,float4
+hlslcc_mtx4x4unity_MatrixV[3],"0.00, -0.90, -5.00, 1.00",,float4

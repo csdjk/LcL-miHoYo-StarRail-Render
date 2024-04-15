@@ -86,7 +86,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaterialValuesPackLUT:
-        m_Texture: {fileID: 2800000, guid: f5a1f92ba41d14d4295021e7fb38d19b, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2079c3a89eec9a948a7bba5543192aca, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -176,7 +176,7 @@ Material:
     - _OcclusionStrength: 1
     - _OffsetFactor: -0.3
     - _OffsetUnits: 0
-    - _OutlineColorIntensity: 1
+    - _OutlineColorIntensity: 0
     - _OutlineExtdMax: 18.16
     - _OutlineExtdStart: 6.52
     - _OutlineOffset: 0

@@ -1626,8 +1626,8 @@ namespace UnityEngine.Rendering.Universal.Internal
                 scalingSetup = Load(data.shaders.scalingSetupPS);
                 easu = Load(data.shaders.easuPS);
                 //todo:Toon
-                // uber = Load(data.shaders.uberPostPS);
-                uber = Load(Shader.Find("Hidden/LcL/ToonPost"));
+                uber = Load(data.shaders.uberPostPS);
+                // uber = Load(Shader.Find("Hidden/LcL/ToonPost"));
 
                 finalPass = Load(data.shaders.finalPostPassPS);
                 lensFlareDataDriven = Load(data.shaders.LensFlareDataDrivenPS);

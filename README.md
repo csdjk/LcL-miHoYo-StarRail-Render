@@ -266,10 +266,15 @@ _CharaWorldSpaceOffset控制世界空间下的偏移量，_ES_HeightLerpTop和_E
 
 最后就是计算Fog了，这部分也不去还原了，这里就用URP自带的Fog就行，反正展示界面也没啥雾。
 
-#### OutlineColor
+#### Outline
 
 关于描边这部分，崩铁里是用另外的模型专门渲染描边的，用的切线里存储的数据，最开始我以为切线里存储的是平滑后的法线，后面发现并不是，而且还原出来效果也不太理想，暂时不知道是哪个步骤出问题了。
 后面懒得纠结了就采用了常规的平滑法线方式处理，在模型空间挤出描边。
+
+![1713152739964](image/README/1713152739964.png)
+
+Outline的Color计算，通过NdotL区分了暗部与亮部。
+
 
 #### 披风、头发、角
 
@@ -383,7 +388,6 @@ noseLineMask:
 ColorGrading采用的是Lut查找表的方式，这里我们就直接用"崩铁"调好的LutTexture即可。
 Shader里的话可以直接调用URP内置的方法：`ApplyLut2D`。原理就不解释了，不然就太长了。
 
-![1712653717846](image/README/1712653717846.png)
 
 最后还有一步计算就是把线性空间转换到SRGB：`LinearToSRGB(color);`
 

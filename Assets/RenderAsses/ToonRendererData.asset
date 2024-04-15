@@ -101,7 +101,7 @@ MonoBehaviour:
   - {fileID: 636820242865107753}
   m_RendererFeatureMap: 5d98292b33d2ca8eda41cc460badbe03934a5ca5253829e741ba6f08945f1b1829b3c009a370d608
   m_UseNativeRenderPass: 0
-  postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
+  postProcessData: {fileID: 11400000, guid: 402d7837b327abd41a7231aa3f6cf0d8, type: 2}
   xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
   shaders:
     blitPS: {fileID: 4800000, guid: c17132b1f77d20942aa75f8429c0f8bc, type: 3}

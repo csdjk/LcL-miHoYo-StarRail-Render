@@ -143,11 +143,12 @@ Material:
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _OffsetFactor: -0.3
+    - _OutlineColorIntensity: 0
     - _OutlineExtdMax: 18.16
     - _OutlineExtdStart: 6.52
     - _OutlineOffset: 0
     - _OutlineScale: 0.015
-    - _OutlineWidth: 0.03
+    - _OutlineWidth: 0
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _RampLevel: 8

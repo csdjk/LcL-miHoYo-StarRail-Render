@@ -18,8 +18,7 @@ Shader "LcL/ToonEyebrow"
         Pass
         {
             Blend DstColor Zero, DstAlpha Zero
-            ColorMask RGB
-            // ZWrite Off
+            // ColorMask RGB
             Tags { "LightMode" = "UniversalForward" }
 
             HLSLPROGRAM
@@ -61,7 +60,7 @@ Shader "LcL/ToonEyebrow"
                 float4 color = _Color;
                 color.a = saturate(input.factor + 0.25) * input.color.a;
 
-                return _Color;
+                return color;
             }
             ENDHLSL
         }

@@ -237,16 +237,17 @@ void main(){
     (u_xlat16_25 = (u_xlat16_25 * u_xlat16_25));
     (u_xlat16_25 = (u_xlat16_25 * u_xlat16_2.x));
 //
-
+    // float darkenVal = lerp(1-_ES_OutLineDarkenVal, 1, lambert);
     (u_xlat16_2.x = ((-_ES_OutLineDarkenVal) + 1.0));
     (u_xlat16_10 = ((-u_xlat16_2.x) + 1.0));
     (u_xlat16_2.x = ((u_xlat16_25 * u_xlat16_10) + u_xlat16_2.x));
+//--
 
     (u_xlat16_25 = (u_xlat16_25 * _ES_OutLineLightedVal));
-
     (u_xlat16_1.xyz = ((u_xlat16_1.xyz * u_xlat16_2.xxx) + vec3(u_xlat16_25)));
-    (u_xlat16_25 = ((-_OutlineColorIntensity) + 1.0));
 
+    (u_xlat16_25 = ((-_OutlineColorIntensity) + 1.0));
+    
     (u_xlat16_1.xyz = (vec3(u_xlat16_25) * u_xlat16_1.xyz));
     (u_xlat16_25 = (((-_GlobalOneMinusAvatarIntensityEnable) * _GlobalOneMinusAvatarIntensity) + 1.0));
     (u_xlat16_1.xyz = (vec3(u_xlat16_25) * u_xlat16_1.xyz));
