@@ -212,13 +212,13 @@ Material:
     - _Specular: 0
     - _SpecularHighlights: 1
     - _SpecularIntensity: 0
-    - _SpecularIntensity0: 1
+    - _SpecularIntensity0: 0.6
     - _SpecularRoughness: 0
-    - _SpecularRoughness0: 0.1
+    - _SpecularRoughness0: 0
     - _SpecularShadowIntensity: 0
     - _SpecularShadowOffset: 0.75
     - _SpecularShininess: 0
-    - _SpecularShininess0: 10
+    - _SpecularShininess0: 3
     - _Specular_FoldoutState: 1
     - _SrcBlend: 1
     - _Surface: 0
@@ -263,12 +263,12 @@ Material:
     - _FresnelBSI: {r: 1, g: 1, b: 1, a: 0}
     - _FresnelColor: {r: 0, g: 0, b: 0, a: 0}
     - _NewLocalLightStrength: {r: 0, g: 0, b: 0, a: 0}
-    - _OutlineColor0: {r: 0.255, g: 0.1847826, b: 0.18847828, a: 1}
+    - _OutlineColor0: {r: 0, g: 0, b: 0, a: 0}
     - _RimColor0: {r: 0.37971082, g: 0.4037758, b: 0.49999875, a: 1}
     - _RimLightColor: {r: 0.119, g: 0.135, b: 0.214, a: 1}
     - _RimShadowColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimShadowOffset: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecularColor0: {r: 1, g: 1, b: 1, a: 1}
+    - _SpecularColor0: {r: 0.90566045, g: 0.90566045, b: 0.90566045, a: 1}
   m_BuildTextureStacks: []

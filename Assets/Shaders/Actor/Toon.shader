@@ -354,7 +354,7 @@ Shader "LcL/ToonBody"
                 return inputData;
             }
 
-            float miHaYoCalculateDepthRimLight(float2 screenPos, float rimLightWidth,float rimEdgeSoftness)
+            float miHaYoCalculateDepthRimLight(float2 screenPos, float rimLightWidth, float rimEdgeSoftness)
             {
                 float depthSelf = SAMPLE_TEXTURE2D_LOD(_CameraDepthTexture, sampler_CameraDepthTexture, screenPos, 0).r;
                 depthSelf = Linear01Depth(depthSelf, _ZBufferParams);
@@ -592,18 +592,17 @@ Shader "LcL/ToonBody"
                 SPColor = SPColor * _ES_SPIntensity;
                 specularColor = specularColor * SPColor;
                 //-----------------------------------------
-                specularRoughness = max(specularRoughness, 0.001);
                 // return half4(specular.xxx, 1);
 
                 float invMaskZ = 1 - mask.z;
                 half shadowValue = dot(halfLambert, shadowAO) * shadowAtten;
-                // return half4(specular.xxx, 1);
                 
                 #ifdef _TOON_HAIR
                     float specularShadow = _SpecularShadowOffset < shadowValue ? 1.0 : _SpecularShadowIntensity;
                     specular = min(specular, 1.0);
                     specular = smoothstep(invMaskZ - specularRoughness, invMaskZ + specularRoughness, specular);
                 #else
+                    specularRoughness = max(specularRoughness, 0.001);
                     specular = smoothstep(invMaskZ - specularRoughness, invMaskZ + specularRoughness,
                     specular * shadowAtten);
                 #endif
@@ -671,8 +670,8 @@ Shader "LcL/ToonBody"
                     float signNV = z > 0 ? - 1.0 : 1.0;
                     rimLightWidth = rimLightWidth * 0.0055 * _ES_RimLightWidth * signNV;
 
-                    float rimLight = miHaYoCalculateDepthRimLight(screenUV, rimLightWidth,rimEdgeSoftness);
-                 
+                    float rimLight = miHaYoCalculateDepthRimLight(screenUV, rimLightWidth, rimEdgeSoftness);
+                    
                     rimColor = rimColor * (_ES_RimLightColor.www * _ES_RimLightColor.xyz);
                     rimColor = rimColor * _ES_RimLightIntensity * 0.5;
                     rimColor = rimColor * rimLight * _Rimintensity;
@@ -684,7 +683,6 @@ Shader "LcL/ToonBody"
                     float rimMask = rimColorLum * invNdotV * lambertMask;
                     rimMask = saturate(rimMask);
                     color = lerp(color, rimColor, rimMask);
-
                 }
                 // ---------------------------------------------------------
 

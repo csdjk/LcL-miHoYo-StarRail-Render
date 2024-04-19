@@ -419,6 +419,7 @@ vec3 debugColor = vec3(1.0, 0.0, 0.0);
   (u_xlat16_7.xyz = (u_xlat16_7.xyz * vec3(_ES_SPIntensity)));
   (u_xlat16_7.xyz = (u_xlat16_7.xyz * _SpecularColor0.xyz));
 
+debugColor = u_xlat16_44.xxx;
 
   (u_xlat16_19 = ((-u_xlat16_2.z) + 1.0));
   (u_xlat16_45 = (u_xlat16_19 + (-_SpecularRoughness0)));
