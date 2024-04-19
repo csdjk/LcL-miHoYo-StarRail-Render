@@ -179,11 +179,11 @@ Material:
     - _EyeCenter: {r: 0, g: 0, b: 0, a: 0}
     - _EyeSPColor1: {r: 1, g: 1, b: 1, a: 1}
     - _EyeSPColor2: {r: 1, g: 1, b: 1, a: 1}
-    - _EyeShadowColor: {r: 0.81544, g: 0.77324, b: 0.91141, a: 1}
+    - _EyeShadowColor: {r: 0.91401935, g: 0.8928001, b: 0.96000105, a: 1}
     - _FresnelBSI: {r: 1, g: 1, b: 1, a: 0}
     - _NewLocalLightStrength: {r: 0, g: 0, b: 0, a: 0}
-    - _NoseLineColor: {r: 0.36916, g: 0.12213, b: 0.12213, a: 1}
-    - _OutlineColor: {r: 0, g: 0, b: 0, a: 0}
-    - _ShadowColor: {r: 0.94731, g: 0.73046, b: 0.72306, a: 1}
+    - _NoseLineColor: {r: 0.6415065, g: 0.38430053, b: 0.38430053, a: 1}
+    - _OutlineColor0: {r: 0, g: 0, b: 0, a: 0}
+    - _ShadowColor: {r: 0.9764721, g: 0.87058777, b: 0.86666924, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

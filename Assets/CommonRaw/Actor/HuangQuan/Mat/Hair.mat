@@ -58,7 +58,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _LightMap:
-        m_Texture: {fileID: 2800000, guid: 1fc008c70afdab34ea54a9b1113233f5, type: 3}
+        m_Texture: {fileID: 2800000, guid: b1e7b978613f577498b6c639355ab947, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -153,15 +153,15 @@ Material:
     - _OutlineExtdStart: 6.52
     - _OutlineOffset: 0
     - _OutlineScale: 0.015
-    - _OutlineWidth: 0.01
+    - _OutlineWidth: 0.008
     - _Parallax: 0.02
     - _QueueOffset: 0
     - _RampLevel: 8
     - _ReceiveShadows: 1
     - _RenderType: 0
-    - _RimDark0: 0.5
+    - _RimDark0: 0.6
     - _RimEdge: 0.015
-    - _RimEdgeSoftness0: 0.9
+    - _RimEdgeSoftness0: 0.5
     - _RimLightIntensity: 0.8
     - _RimLightMode: 1
     - _RimLightSmoothness: 0
@@ -173,18 +173,21 @@ Material:
     - _RimShadowIntensity: 1
     - _RimShadowWidth: 1
     - _RimShadow_FoldoutState: 1
-    - _RimWidth: 2
-    - _Rimintensity: 0.8
+    - _RimWidth: 2.5
+    - _Rimintensity: 2.5
     - _ShadowRamp: 1
     - _Smoothness: 0
     - _SmoothnessTextureChannel: 0
     - _Specular: 0
     - _SpecularHighlights: 1
     - _SpecularIntensity: 0
+    - _SpecularIntensity0: 0.5
     - _SpecularRoughness: 0.1
+    - _SpecularRoughness0: 0
     - _SpecularShadowIntensity: 0
     - _SpecularShadowOffset: 0.78
     - _SpecularShininess: 0
+    - _SpecularShininess0: 4
     - _Specular_FoldoutState: 1
     - _SrcBlend: 1
     - _Surface: 0
@@ -192,7 +195,7 @@ Material:
     - _TOON_HAIR: 1
     - _TOON_HORN: 0
     - _TOON_OUT_LINE: 1
-    - _TOON_OUT_LINE_FoldoutState: 0
+    - _TOON_OUT_LINE_FoldoutState: 1
     - _USE_MATERIAL_VALUES_LUT: 0
     - _USE_MATERIAL_VALUES_LUT_FoldoutState: 0
     - _UVSec: 0
@@ -201,7 +204,7 @@ Material:
     - _ZWrite: 1
     - _mBloomIntensity0: 0.02
     m_Colors:
-    - _BackColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _BackColor: {r: 0.7358507, g: 0.7358507, b: 0.7358507, a: 1}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _CharaWorldSpaceOffset: {r: 0, g: 0.945, b: 0, a: 0}
     - _CharacterLocalMainLightColor1: {r: 0, g: 0, b: 0, a: 0}
@@ -226,13 +229,14 @@ Material:
     - _FresnelBSI: {r: 1, g: 1, b: 1, a: 0}
     - _FresnelColor: {r: 0, g: 0, b: 0, a: 0}
     - _NewLocalLightStrength: {r: 0, g: 0, b: 0, a: 0}
-    - _OutlineColor: {r: 0.13014, g: 0.02416, b: 0.01444, a: 1}
-    - _RimColor0: {r: 1, g: 1, b: 1, a: 1}
+    - _OutlineColor0: {r: 0.14250475, g: 0.13868973, b: 0.19811338, a: 1}
+    - _RimColor0: {r: 0.5637658, g: 0.5235808, b: 1, a: 1}
     - _RimLightColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimShadowColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimShadowOffset: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SpecularColor0: {r: 0.90506375, g: 0.8330392, b: 0.90566045, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &7215772125977893459
 MonoBehaviour:

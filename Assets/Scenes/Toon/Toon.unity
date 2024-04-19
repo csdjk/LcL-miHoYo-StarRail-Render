@@ -309,7 +309,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 111225696}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c85feb1a4aee73a418cd86c8fc19a55f, type: 3}
   m_Name: 
@@ -600,25 +600,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3166599806969048744, guid: 0b92830df879ed24582ef94eda3367d9, type: 3}
   m_PrefabInstance: {fileID: 6604454}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &585220770 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4223809208858221963, guid: 247297f7202dc9342a105109832d1c39, type: 3}
-  m_PrefabInstance: {fileID: 454069400}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &585220771
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 585220770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 303a6fbf5b74efc4caa09f4f4c5bd8fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rimLightOn: 1
-  ignoreObjects: []
 --- !u!1001 &651277105
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -632,7 +613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8218472724124828172, guid: dabad0e1c93878c4b8ddf9f124701e6f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8738726873548380342, guid: dabad0e1c93878c4b8ddf9f124701e6f, type: 3}
       propertyPath: m_RootOrder
@@ -706,7 +687,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 997437898147339779, guid: 5a2bdce4ffd13f14bac2f14b22da2811, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4517676501753974921, guid: 5a2bdce4ffd13f14bac2f14b22da2811, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -984,11 +965,6 @@ MonoBehaviour:
   scrollRect: {fileID: 988969947}
   actorList: {fileID: 2108815808}
   buttons: []
---- !u!1 &916796673 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6158143382436173332, guid: dabad0e1c93878c4b8ddf9f124701e6f, type: 3}
-  m_PrefabInstance: {fileID: 651277105}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &940872219
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1925,26 +1901,6 @@ MonoBehaviour:
   targetPlane: {fileID: 5858068660444536788}
   planeOffset: 0
   m_ReflectionCamera: {fileID: 0}
---- !u!1 &1474388012 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8218472724124828172, guid: dabad0e1c93878c4b8ddf9f124701e6f, type: 3}
-  m_PrefabInstance: {fileID: 651277105}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1474388013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1474388012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 303a6fbf5b74efc4caa09f4f4c5bd8fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rimLightOn: 1
-  ignoreObjects:
-  - {fileID: 916796673}
 --- !u!1 &1489873950
 GameObject:
   m_ObjectHideFlags: 0
@@ -2499,6 +2455,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2108815809}
+  - component: {fileID: 2108815810}
   m_Layer: 3
   m_Name: Actor
   m_TagString: Untagged
@@ -2524,6 +2481,20 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2108815810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108815808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 303a6fbf5b74efc4caa09f4f4c5bd8fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rimLightOn: 1
+  ignoreObjects: []
 --- !u!4 &2145674484 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8400757002639168747, guid: f250b662a08337243bec5aecb9de76d2, type: 3}

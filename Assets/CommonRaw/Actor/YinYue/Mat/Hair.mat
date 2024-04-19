@@ -263,7 +263,7 @@ Material:
     - _FresnelBSI: {r: 1, g: 1, b: 1, a: 0}
     - _FresnelColor: {r: 0, g: 0, b: 0, a: 0}
     - _NewLocalLightStrength: {r: 0, g: 0, b: 0, a: 0}
-    - _OutlineColor: {r: 0.255, g: 0.1847826, b: 0.18847828, a: 1}
+    - _OutlineColor0: {r: 0.255, g: 0.1847826, b: 0.18847828, a: 1}
     - _RimColor0: {r: 0.37971082, g: 0.4037758, b: 0.49999875, a: 1}
     - _RimLightColor: {r: 0.119, g: 0.135, b: 0.214, a: 1}
     - _RimShadowColor: {r: 1, g: 1, b: 1, a: 1}

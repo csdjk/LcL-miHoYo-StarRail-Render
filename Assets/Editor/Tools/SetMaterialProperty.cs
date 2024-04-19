@@ -102,7 +102,7 @@ public class SetMaterialPropertyWindow : EditorWindow
         foreach (var property in properties)
         {
             var lowName = property.Value.name.ToLower();
-            if (!lowName.Contains(m_OnlyTextField.value.ToLower()))
+            if (!lowName.Contains(m_OnlyTextField.value.ToLower()) || lowName.Contains("outlinewidth"))
             {
                 continue;
             }
@@ -117,25 +117,26 @@ public class SetMaterialPropertyWindow : EditorWindow
                 if (lowName.Contains("color"))
                 {
                     Color colorValue = new Color(propertyVector.x, propertyVector.y, propertyVector.z, propertyVector.w);
-                    if(m_ColorGammaField.value)
+                    if (m_ColorGammaField.value)
                     {
                         colorValue = colorValue.gamma;
                     }
-                    else if(m_ColorLinearField.value)
+                    else if (m_ColorLinearField.value)
                     {
                         colorValue = colorValue.linear;
                     }
                     propertyVector = new Vector4(colorValue.r, colorValue.g, colorValue.b, colorValue.a);
                 }
 
+                Debug.Log($"Set {property.Value.name} : {propertyVector}");
                 materialFieldValue.SetVector(property.Value.name, propertyVector);
             }
             else if (property.Value.type == "float")
             {
                 materialFieldValue.SetFloat(property.Value.name, property.Value.floatValues[0]);
+                Debug.Log($"Set {property.Value.name} : {string.Join(',', property.Value.floatValues)}");
             }
 
-            Debug.Log($"Set {property.Value.name} : {string.Join(',', property.Value.floatValues)}");
         }
     }
 

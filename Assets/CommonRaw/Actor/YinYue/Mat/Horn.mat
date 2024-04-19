@@ -109,7 +109,7 @@ Material:
     - _Cull: 2
     - _CullMode: 2
     - _Cutoff: 0.5
-    - _DEPTH_RIM_LIGHT: 0
+    - _DEPTH_RIM_LIGHT: 1
     - _DEPTH_RIM_LIGHT_FoldoutState: 0
     - _DIFFUSE_RAMP: 0
     - _DIFFUSE_RAMP_FoldoutState: 1
@@ -232,7 +232,7 @@ Material:
     - _FresnelBSI: {r: 0.5, g: 0.5, b: 1, a: 0}
     - _FresnelColor: {r: 0.40893957, g: 0.602583, b: 0.58729637, a: 1}
     - _NewLocalLightStrength: {r: 0, g: 0, b: 0, a: 0}
-    - _OutlineColor: {r: 0, g: 0, b: 0, a: 0}
+    - _OutlineColor0: {r: 0, g: 0, b: 0, a: 0}
     - _RimColor0: {r: 0.92453045, g: 0.856451, b: 0.82422775, a: 1}
     - _RimLightColor: {r: 0.119, g: 0.135, b: 0.214, a: 1}
     - _RimShadowColor: {r: 1, g: 1, b: 1, a: 1}

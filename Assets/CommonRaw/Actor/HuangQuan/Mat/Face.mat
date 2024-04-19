@@ -127,7 +127,7 @@ Material:
     - _OutlineExtdStart: 6.52
     - _OutlineOffset: 0
     - _OutlineScale: 0.015
-    - _OutlineWidth: 0.01
+    - _OutlineWidth: 0.008
     - _Parallax: 0.02
     - _QueueOffset: 0
     - _ReceiveShadows: 1
@@ -168,12 +168,12 @@ Material:
     - _EyeCenter: {r: 0, g: 0, b: 0, a: 0}
     - _EyeSPColor1: {r: 1, g: 1, b: 1, a: 1}
     - _EyeSPColor2: {r: 1, g: 1, b: 1, a: 1}
-    - _EyeShadowColor: {r: 0.78354, g: 0.73791, b: 0.75294, a: 1}
+    - _EyeShadowColor: {r: 0.8980403, g: 0.8745095, b: 0.88235176, a: 1}
     - _FresnelBSI: {r: 1, g: 1, b: 1, a: 0}
     - _NewLocalLightStrength: {r: 0, g: 0, b: 0, a: 0}
-    - _NoseLineColor: {r: 0.50075, g: 0.21068, b: 0.21068, a: 1}
-    - _OutlineColor: {r: 0, g: 0, b: 0, a: 0}
-    - _ShadowColor: {r: 1, g: 0.84687, b: 0.84687, a: 1}
+    - _NoseLineColor: {r: 0.7358507, g: 0.49635178, b: 0.49635178, a: 1}
+    - _OutlineColor0: {r: 0.39608347, g: 0.16863656, b: 0.12547016, a: 1}
+    - _ShadowColor: {r: 1, g: 0.9294101, b: 0.9294101, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &595141962144145270

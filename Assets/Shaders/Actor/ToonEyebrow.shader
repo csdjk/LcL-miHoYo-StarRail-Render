@@ -22,7 +22,6 @@ Shader "LcL/ToonEyebrow"
             Tags { "LightMode" = "UniversalForward" }
 
             HLSLPROGRAM
-            #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
 

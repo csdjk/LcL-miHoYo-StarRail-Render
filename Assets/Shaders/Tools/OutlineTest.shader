@@ -7,7 +7,7 @@ Shader "LcL/OutlineTest"
         
         [Foldout]_TOON_OUT_LINE ("Outline", float) = 1
         [Toggle()] _UseSelfOutline ("UseSelfOutline", float) = 1
-        _OutlineColor ("Outline Color", Color) = (0, 0, 0, 0)
+        _OutlineColor0 ("Outline Color", Color) = (0, 0, 0, 0)
         _OutlineWidth ("Outline Width", Range(0, 0.2)) = 0.005
         _OutlineScale ("Outline Scale", Range(0, 1)) = 0.015
         _OutlineOffset ("Outline Offset", Range(0, 1)) = 0
@@ -28,7 +28,7 @@ Shader "LcL/OutlineTest"
         CBUFFER_START(UnityPerMaterial)
             //OutLine---------------------
             float _UseSelfOutline;
-            float4 _OutlineColor;
+            float4 _OutlineColor0;
             float _OutlineWidth;
             float _OutlineOffset;
             float _OutlineScale;

@@ -104,8 +104,8 @@ Shader "LcL/ToonBody"
 
         [Foldout]_TOON_OUT_LINE ("Outline", float) = 1
         [Toggle()] _UseSelfOutline ("UseSelfOutline", float) = 1
-        _OutlineColor ("Outline Color", Color) = (0, 0, 0, 0)
-        _OutlineWidth ("Outline Width", Range(0, 0.2)) = 0.005
+        _OutlineColor0 ("Outline Color", Color) = (0, 0, 0, 0)
+        _OutlineWidth ("Outline Width", Range(0, 0.2)) = 0.015
         _OutlineColorIntensity ("Outline Color Intensity", Range(0, 1)) = 0.0
         [ShowIf(_TOON_HAIR, 0)]_ES_OutLineLightedVal ("OutLineLightedVal", Range(0, 1)) = 0
         [ShowIf(_TOON_HAIR, 0)]_ES_OutLineDarkenVal ("OutLineDarkenVal", Range(0, 1)) = 0.0
@@ -214,7 +214,7 @@ Shader "LcL/ToonBody"
             // float _RimLightSmoothness;
             //OutLine---------------------
             float _UseSelfOutline;
-            float4 _OutlineColor;
+            float4 _OutlineColor0;
             float _OutlineWidth;
             float _OutlineOffset;
             float _OutlineScale;
@@ -775,8 +775,6 @@ Shader "LcL/ToonBody"
             HLSLPROGRAM
             #pragma prefer_hlslcc gles
             #pragma only_renderers gles gles3 glcore d3d11
-
-            //#pragma target 4.5
 
             // Material Keywords
             #pragma shader_feature _ALPHATEST_ON

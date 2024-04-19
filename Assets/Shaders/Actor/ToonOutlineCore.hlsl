@@ -86,7 +86,7 @@ Varyings ToonOutlineVertex(Attributes input)
 half4 ToonOutlineFragment(Varyings input) : SV_Target
 {
     #ifdef _TOON_HAIR
-        return half4(_OutlineColor.rgb, 1);
+        return half4(_OutlineColor0.rgb, 1);
     #endif
 
     #ifdef _USE_MATERIAL_VALUES_LUT
@@ -94,7 +94,7 @@ half4 ToonOutlineFragment(Varyings input) : SV_Target
         rampLevel = floor(rampLevel * 8);
         float3 outlineColor = LOAD_TEXTURE2D(_MaterialValuesPackLUT, float2(rampLevel, 2));
     #else
-        float3 outlineColor = _OutlineColor.rgb;
+        float3 outlineColor = _OutlineColor0.rgb;
     #endif
 
     Light light = GetMainLight();

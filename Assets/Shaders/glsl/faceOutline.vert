@@ -144,7 +144,7 @@ layout(std140, binding = 0) uniform UnityPerMaterial{
   float Xhlslcc_UnusedX_NoseLinePower;
   vec4 Xhlslcc_UnusedX_NoseLineColor;
   int _ShowPartID;
-  vec4 _OutlineColor;
+  vec4 _OutlineColor0;
   vec4 Xhlslcc_UnusedX_OutlineColor0;
   float _OutlineWidth;
   float _OneMinusCharacterOutlineWidthScale;

@@ -59,7 +59,7 @@ layout(std140, binding = 0) uniform UnityPerMaterial{
   float Xhlslcc_UnusedX_NoseLinePower;
   vec4 Xhlslcc_UnusedX_NoseLineColor;
   int _ShowPartID;
-  vec4 _OutlineColor;
+  vec4 _OutlineColor0;
   vec4 Xhlslcc_UnusedX_OutlineColor0;
   float _OutlineWidth;
   float _OneMinusCharacterOutlineWidthScale;
@@ -207,8 +207,8 @@ void main(){
   (u_xlat16_3.xyz = textureLod(_ES_GradientAtlas, u_xlat16_0.xz, 0.0).xyz);
   (u_xlat16_0.xy = u_xlat16_0.xy);
   (u_xlat16_0.xy = clamp(u_xlat16_0.xy, 0.0, 1.0));
-  (u_xlat16_4.xyz = ((u_xlat16_3.xyz * u_xlat16_0.xxx) + (-_OutlineColor.xyz)));
-  (u_xlat16_4.xyz = ((u_xlat16_0.xxx * u_xlat16_4.xyz) + _OutlineColor.xyz));
+  (u_xlat16_4.xyz = ((u_xlat16_3.xyz * u_xlat16_0.xxx) + (-_OutlineColor0.xyz)));
+  (u_xlat16_4.xyz = ((u_xlat16_0.xxx * u_xlat16_4.xyz) + _OutlineColor0.xyz));
   (u_xlat16_5.xyz = ((u_xlat16_3.xyz * u_xlat16_0.xxx) + u_xlat16_4.xyz));
   (u_xlat16_0.x = (_ES_FogDensity + -1.0));
   (u_xlat16_0.x = clamp(u_xlat16_0.x, 0.0, 1.0));
@@ -229,13 +229,13 @@ void main(){
   (u_xlat16_6 = ((_ES_HeightFogAddAjust * (-u_xlat16_6)) + u_xlat16_6));
   (u_xlat16_0.xyz = ((vec3(u_xlat16_6) * u_xlat16_1.xyz) + u_xlat16_0.xzw));
 
-// _OutlineColor 0.09441, 0.04894, 0.05191, 1.00
+// _OutlineColor0 0.09441, 0.04894, 0.05191, 1.00
   (SV_Target0.xyz = vec3(0,1,0));
 
-//   lerp(_OutlineColor.xyz, u_xlat16_0.xyz, u_xlat16_18);
-  (u_xlat16_0.xyz = (u_xlat16_0.xyz + (-_OutlineColor.xyz)));
+//   lerp(_OutlineColor0.xyz, u_xlat16_0.xyz, u_xlat16_18);
+  (u_xlat16_0.xyz = (u_xlat16_0.xyz + (-_OutlineColor0.xyz)));
   (u_xlat16_18 = (((-_OneMinusGlobalMainIntensityEnable) * _OneMinusGlobalMainIntensity) + 1.0));
-//   (SV_Target0.xyz = ((vec3(u_xlat16_18) * u_xlat16_0.xyz) + _OutlineColor.xyz));
+//   (SV_Target0.xyz = ((vec3(u_xlat16_18) * u_xlat16_0.xyz) + _OutlineColor0.xyz));
 
   (SV_Target0.w = 0.0);
   (SV_Target1 = vec4(uintBitsToFloat(4290772992u), uintBitsToFloat(4290772992u), 0.50196081, 0.0));

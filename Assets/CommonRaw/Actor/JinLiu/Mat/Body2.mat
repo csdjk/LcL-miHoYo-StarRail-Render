@@ -171,9 +171,9 @@ Material:
     - _RampLevel: 8
     - _ReceiveShadows: 1
     - _RenderType: 0
-    - _RimDark0: 0.5
+    - _RimDark0: 0.6
     - _RimEdge: 0.015
-    - _RimEdgeSoftness0: 0.9
+    - _RimEdgeSoftness0: 0.01
     - _RimLightIntensity: 0.8
     - _RimLightMode: 1
     - _RimLightSmoothness: 0
@@ -185,8 +185,8 @@ Material:
     - _RimShadowIntensity: 1
     - _RimShadowWidth: 1
     - _RimShadow_FoldoutState: 1
-    - _RimWidth: 2
-    - _Rimintensity: 0.8
+    - _RimWidth: 2.5
+    - _Rimintensity: 2.5
     - _ShadowRamp: 1
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
@@ -240,12 +240,12 @@ Material:
     - _FresnelBSI: {r: 1, g: 1, b: 1, a: 0}
     - _FresnelColor: {r: 0, g: 0, b: 0, a: 0}
     - _NewLocalLightStrength: {r: 0, g: 0, b: 0, a: 0}
-    - _OutlineColor: {r: 0, g: 0, b: 0, a: 0}
-    - _RimColor0: {r: 1, g: 1, b: 1, a: 1}
+    - _OutlineColor0: {r: 0, g: 0, b: 0, a: 0}
+    - _RimColor0: {r: 1, g: 0.8992049, b: 0.8632078, a: 1}
     - _RimLightColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimShadowColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimShadowOffset: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecularColor0: {r: 1, g: 1, b: 1, a: 1}
+    - _SpecularColor0: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
