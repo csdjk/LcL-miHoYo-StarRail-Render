@@ -356,7 +356,6 @@ Shader "LcL/ToonSky"
             {
                 float perlinNoise = PerlinNoise(input.positionWS, input.normalWS);
 
-
                 float4 color = 0;
                 float4 vs_TEXCOORD0 = input.uv;
                 float4 vs_TEXCOORD1 = input.uv1;
@@ -383,15 +382,20 @@ Shader "LcL/ToonSky"
                 u_xlat1.xy = u_xlat16_1.xy * float2(2.0, 2.0) + float2(-1.0, -1.0);
                 u_xlat15.xy = u_xlat1.xy * u_xlat7.xx + u_xlat14.xy;
                 u_xlat16_15 = SAMPLE_TEXTURE2D(_Cloud02Tex, sampler_Cloud02Tex, u_xlat15.xy).x;
-
+                
                 u_xlat22 = _Time.y * _FlowSpeed;
                 u_xlat22 = frac(u_xlat22);
                 u_xlat2.x = u_xlat22 * _FlowStrength;
                 u_xlat22 = u_xlat22 * 2.0 + - 1.0;
+
                 u_xlat14.xy = u_xlat1.xy * u_xlat2.xx + u_xlat14.xy;
                 u_xlat16_14 = SAMPLE_TEXTURE2D(_Cloud02Tex, sampler_Cloud02Tex, u_xlat14.xy).x;
+                // lerp(u_xlat16_14, u_xlat16_15,  abs(u_xlat22));
                 u_xlat21 = -u_xlat16_14 + u_xlat16_15;
                 u_xlat14.x = abs(u_xlat22) * u_xlat21 + u_xlat16_14;
+                // return u_xlat14.xxxx;
+
+
                 u_xlat1.xy = vs_TEXCOORD0.xy * _CloudTex02UV1Coord.xy + _CloudTex02UV1Coord.zw;
                 u_xlat16_9.xy = SAMPLE_TEXTURE2D(_FlowTex, sampler_FlowTex, u_xlat1.xy).xy;
                 u_xlat9.xy = u_xlat16_9.xy * float2(2.0, 2.0) + float2(-1.0, -1.0);

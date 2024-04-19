@@ -1,0 +1,13 @@
+#pragma kernel CopyTexture
+
+RWTexture2D<float4> outputTexture;
+
+// Texture2D<float4> inputTexture;
+StructuredBuffer<float4> inputBuffer;
+
+[numthreads(8, 8, 1)]
+void CopyTexture(uint3 id : SV_DispatchThreadID)
+{
+    // outputTexture[id.xy] = inputTexture[id.xy];
+    outputTexture[id.xy] = inputBuffer[id.x + id.y * 8];
+}

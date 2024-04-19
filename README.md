@@ -242,9 +242,21 @@ fresnelColor = max(fresnelColor, 0);
 
 #### Depth Rim Light
 
-基于深度偏移的边缘光，这个不细说了，这部分代码有点多，这里就懒得去分析还原了，直接按照我自己的理解去计算一下，带入_MaterialValuesPackLUT的值即可，也就是采样结果作为RimLightColor。
+基于深度偏移的边缘光，这部分代码有点多，这里就懒得去分析还原了，直接按照我自己的理解去计算一下，带入_MaterialValuesPackLUT的值即可，也就是采样结果作为RimLightColor。
 
 关于这块的原理可以参考这篇文章：[【JTRP】屏幕空间深度边缘光 Screen Space Depth Rimlight - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/139290492)
+
+
+![1713339466241](image/README/1713339466241.png)
+
+崩铁里对计算出来的RimLight做了一些处理，乘上了RimColor的灰度值、invNdotV以及halfLambert。
+作为rimMask，插值color与rimColor。
+
+其中shadowValue就是上面的`dot(halfLambert, shadowAO)`，_RimDark0控制暗部强度。
+
+总的来说就是边缘光也会受光照、视角、mask.y因素共同影响。
+
+其实Rim Light的细节总的来说不止上面提到的这些，其中还计算了另一种类型的RimLight，通过_RimType0去插值。但是展示界面没有该效果，就没深究了。
 
 #### 渐变
 

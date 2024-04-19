@@ -795,6 +795,7 @@ debugColor = u_xlat16_11.xyz;
   (u_xlat16_40.x = (u_xlat16_56 * u_xlat16_8.z));
   (u_xlat16_40.x = exp2(u_xlat16_40.x));
 //----------------------------------------
+debugColor = u_xlat16_8.zzz;
 
   (u_xlat16_8.x = max(u_xlat16_8.x, 0.001));
   (u_xlat16_56 = ((-u_xlat16_1.y) + 1.0));
@@ -811,6 +812,9 @@ debugColor = u_xlat16_11.xyz;
   (u_xlat16_8.x = (u_xlat16_8.x * u_xlat16_40.x));
 //----------------------------------------
 //u_xlat16_23 = SpecularColor
+
+// debugColor = u_xlat16_8.xxx;
+
 
   (u_xlat16_23.xyz = (u_xlat16_23.xyz * u_xlat16_8.xxx));
   (u_xlat16_23.xyz = (u_xlat16_8.yyy * u_xlat16_23.xyz));
@@ -967,8 +971,8 @@ debugColor = u_xlat16_11.xyz;
   (SV_Target0.xyz = ((vec3(u_xlat16_50) * u_xlat16_2.xyz) + u_xlat16_7.xyz));
 
 SV_Target0.xyz=debugColor;
-SV_Target0.w = 1;
 
   (SV_Target0.w = u_xlat16_0.w);
+SV_Target0.w = 1;
   return ;
 }

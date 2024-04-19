@@ -130,7 +130,7 @@ Material:
     - _EnvironmentReflections: 1
     - _FlowFoldout: 1
     - _FlowFoldout_FoldoutState: 1
-    - _FlowSpeed: 0.025
+    - _FlowSpeed: 0.05
     - _FlowStrength: 0.1
     - _GlobalOneMinusAvatarIntensity: 0
     - _GlobalOneMinusAvatarIntensityEnable: 0

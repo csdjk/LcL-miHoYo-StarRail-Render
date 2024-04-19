@@ -11,6 +11,10 @@ using UnityEditor.UIElements;
 
 public class SetMaterialPropertyWindow : EditorWindow
 {
+    private TextField m_OnlyTextField;
+    private Toggle m_ColorGammaField;
+    private Toggle m_ColorLinearField;
+
     [MenuItem("LcLToonTools/批量设置材质属性")]
     private static void ShowWindow()
     {
@@ -18,6 +22,7 @@ public class SetMaterialPropertyWindow : EditorWindow
         window.titleContent = new GUIContent("批量设置材质属性");
         window.Show();
     }
+
 
     void OnEnable()
     {
@@ -48,10 +53,22 @@ public class SetMaterialPropertyWindow : EditorWindow
         });
         root.Add(materialField);
 
-        var textField = new TextField("PropertyField")
+        m_OnlyTextField = new TextField("只设置包含该字符串的属性");
+        root.Add(m_OnlyTextField);
+
+        m_ColorGammaField = new Toggle("Color To Gamma")
+        {
+            value = true
+        };
+        root.Add(m_ColorGammaField);
+
+        m_ColorLinearField = new Toggle("Color To Linear");
+        root.Add(m_ColorLinearField);
+
+        var textField = new TextField("Property String")
         {
             multiline = true,
-            value = "Hello World"
+            value = ""
         };
 
         var scrollView = new ScrollView();
@@ -84,11 +101,34 @@ public class SetMaterialPropertyWindow : EditorWindow
         var properties = ParseProperties(textFieldValue);
         foreach (var property in properties)
         {
+            var lowName = property.Value.name.ToLower();
+            if (!lowName.Contains(m_OnlyTextField.value.ToLower()))
+            {
+                continue;
+            }
+
+
             if (property.Value.type == "float4")
             {
-                materialFieldValue.SetVector(property.Value.name,
-                    new Vector4(property.Value.floatValues[0], property.Value.floatValues[1],
-                        property.Value.floatValues[2], property.Value.floatValues[3]));
+                Vector4 propertyVector = new Vector4(property.Value.floatValues[0], property.Value.floatValues[1],
+                    property.Value.floatValues[2], property.Value.floatValues[3]);
+
+                // If the property name contains "color", convert the color to Gamma space
+                if (lowName.Contains("color"))
+                {
+                    Color colorValue = new Color(propertyVector.x, propertyVector.y, propertyVector.z, propertyVector.w);
+                    if(m_ColorGammaField.value)
+                    {
+                        colorValue = colorValue.gamma;
+                    }
+                    else if(m_ColorLinearField.value)
+                    {
+                        colorValue = colorValue.linear;
+                    }
+                    propertyVector = new Vector4(colorValue.r, colorValue.g, colorValue.b, colorValue.a);
+                }
+
+                materialFieldValue.SetVector(property.Value.name, propertyVector);
             }
             else if (property.Value.type == "float")
             {

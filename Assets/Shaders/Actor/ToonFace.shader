@@ -69,7 +69,7 @@ Shader "LcL/ToonFace"
         _OutlineOffset ("Outline Offset", Range(0, 1)) = 0
         _OutlineExtdStart ("Outline Extd Start", Range(0, 10)) = 6.52
         _OutlineExtdMax ("Outline Extd Max", Range(0, 30)) = 18.16
-        [FoldoutEnd]_OffsetFactor ("Offset Factor", Range(-10, 10)) = -0.3
+        [FoldoutEnd]_OffsetFactor ("Offset Factor", Range(-10, 10)) = 0
     }
     SubShader
     {

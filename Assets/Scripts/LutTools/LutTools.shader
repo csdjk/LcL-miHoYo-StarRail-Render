@@ -64,10 +64,11 @@ Shader "LcL/LutTools"
             {
                 int2 uv = floor(_MainTex_TexelSize.zw * input.uv);
                 float4 baseMap = LOAD_TEXTURE2D(_MainTex, uv);
-                if (uv.y == 1)
-                {
-                    baseMap.r *= 10;
-                }
+                
+                // if (uv.y == 1)
+                // {
+                //     baseMap.r *= 10;
+                // }
                 return baseMap;
             }
             ENDHLSL

@@ -31,10 +31,10 @@ Shader "LcL/ToonBody"
         [FoldoutEnd]_ES_AddColor ("ES Add Color", Color) = (0, 0, 0, 1)
 
         [Foldout]_Specular ("Specular", float) = 0
-        [ShowIf(_USE_MATERIAL_VALUES_LUT, 0)]_SpecularColor ("Specular Color", Color) = (1, 1, 1, 1)
-        [ShowIf(_USE_MATERIAL_VALUES_LUT, 0)]_SpecularIntensity ("Specular Intensity", Range(0, 1)) = 1
-        [ShowIf(_USE_MATERIAL_VALUES_LUT, 0)]_SpecularRoughness ("Specular Roughness", Range(0, 1)) = 0.1
-        [ShowIf(_USE_MATERIAL_VALUES_LUT, 0)]_SpecularShininess ("Specular Shininess", Range(0, 100)) = 10
+        [ShowIf(_USE_MATERIAL_VALUES_LUT, 0)]_SpecularColor0 ("Specular Color", Color) = (1, 1, 1, 1)
+        [ShowIf(_USE_MATERIAL_VALUES_LUT, 0)]_SpecularIntensity0 ("Specular Intensity", Range(0, 1)) = 1
+        [ShowIf(_USE_MATERIAL_VALUES_LUT, 0)]_SpecularRoughness0 ("Specular Roughness", Range(0, 1)) = 0.1
+        [ShowIf(_USE_MATERIAL_VALUES_LUT, 0)]_SpecularShininess0 ("Specular Shininess", Range(0, 100)) = 10
         [ShowIf(_TOON_HAIR)]_SpecularShadowOffset ("Specular Shadow Offset", Range(0, 1)) = 0.75
         [ShowIf(_TOON_HAIR)]_SpecularShadowIntensity ("Specular Shadow Intensity", Range(0, 1)) = 0
 
@@ -60,11 +60,16 @@ Shader "LcL/ToonBody"
 
         [Foldout(_DEPTH_RIM_LIGHT)]_DEPTH_RIM_LIGHT ("Depth Rim Light", float) = 0
         _RimLightMode ("Rim Light Mode", Range(0, 1)) = 1
-        _RimLightColor ("Rim Light Color", Color) = (1, 1, 1, 1)
-        _RimLightWidth ("Rim Light Width", Range(0, 0.01)) = 0.002
-        _RimLightIntensity ("Rim Light Intensity", Range(0, 5)) = 2
-        _RimLightThreshold ("Rim Light Threshold", Range(0, 1)) = 1
-        [FoldoutEnd]_RimLightSmoothness ("Rim Light Smoothness", Range(0, 1)) = 0
+        [Gama]_RimColor0 ("Rim Light Color", Color) = (1, 1, 1, 1)
+        _RimWidth ("Rim Width", Range(0, 10)) = 2
+        _Rimintensity ("Rim Intensity", Range(0, 10)) = 1
+        _RimDark0 ("Rim Dark0", Range(0, 1)) = 0.5
+        _RimEdge ("Rim Edge", Range(0, 1)) = 0.015
+        _RimEdgeSoftness0 ("Rim Edge Softness0", Range(0, 1)) = 0.90
+        _ES_RimLightColor ("ES Rim Light Color", Color) = (1, 1, 1, 1)
+        _ES_RimLightOffset ("ES Rim Light Offset", Vector) = (0, 0, 0, 0)
+        _ES_RimLightWidth ("ES Rim Light Width", Range(0, 5)) = 1
+        [FoldoutEnd]_ES_RimLightIntensity ("ES Rim Light Intensity", Range(0, 5)) = 1
 
         [Foldout]_HeightLerp ("Height Lerp", float) = 0
         _ES_HeightLerpTop ("ES Height Lerp Top", Range(0, 1)) = 0.2
@@ -109,8 +114,9 @@ Shader "LcL/ToonBody"
         _OutlineOffset ("Outline Offset", Range(0, 1)) = 0
         _OutlineExtdStart ("Outline Extd Start", Range(0, 10)) = 6.52
         _OutlineExtdMax ("Outline Extd Max", Range(0, 30)) = 18.16
-        [FoldoutEnd]_OffsetFactor ("Offset Factor", Range(-10, 10)) = -0.3
+        [FoldoutEnd]_OffsetFactor ("Offset Factor", Range(-10, 10)) = 0
         //    _OffsetUnits ("Offset Units", Range(-10, 10)) = -0.3
+
     }
     SubShader
     {
@@ -156,10 +162,10 @@ Shader "LcL/ToonBody"
 
             //pass2
             float4 _CustomMainLightDir;
-            float4 _SpecularColor;
-            float _SpecularShininess;
-            float _SpecularIntensity;
-            float _SpecularRoughness;
+            float4 _SpecularColor0;
+            float _SpecularShininess0;
+            float _SpecularIntensity0;
+            float _SpecularRoughness0;
             float _SpecularShadowOffset;
             float _SpecularShadowIntensity;
             //
@@ -168,7 +174,6 @@ Shader "LcL/ToonBody"
             float4 _FresnelBSI;
             float _FresnelColorStrength;
 
-            float _RimLightMode;
             float4 _RimShadowColor;
             float _RimShadowCt;
             float _RimShadowWidth;
@@ -192,11 +197,21 @@ Shader "LcL/ToonBody"
             float _mBloomIntensity0;
 
             float _DEPTH_RIM_LIGHT;
-            float4 _RimLightColor;
-            float _RimLightWidth;
-            float _RimLightIntensity;
-            float _RimLightThreshold;
-            float _RimLightSmoothness;
+            float4 _RimColor0;
+            float _RimLightMode;
+            float _RimWidth;
+            float _RimEdge;
+            float _RimEdgeSoftness0;
+            float _Rimintensity;
+            float _RimDark0;
+            float4 _ES_RimLightColor;
+            float2 _ES_RimLightOffset;
+            float _ES_RimLightIntensity;
+            float _ES_RimLightWidth;
+
+            
+            // float _RimLightThreshold;
+            // float _RimLightSmoothness;
             //OutLine---------------------
             float _UseSelfOutline;
             float4 _OutlineColor;
@@ -339,25 +354,28 @@ Shader "LcL/ToonBody"
                 return inputData;
             }
 
-            float CalculateDepthRimLight(float2 screenPos, float3 normalWS, float depth, float rimLightWidth)
+            float miHaYoCalculateDepthRimLight(float2 screenPos, float rimLightWidth,float rimEdgeSoftness)
             {
-                float3 normalVS = TransformWorldToViewDir(normalWS, true);
+                float depthSelf = SAMPLE_TEXTURE2D_LOD(_CameraDepthTexture, sampler_CameraDepthTexture, screenPos, 0).r;
+                depthSelf = Linear01Depth(depthSelf, _ZBufferParams);
 
-                //Self Depth
-                float depthSelf = LinearEyeDepth(depth, _ZBufferParams);
+                float width = rimLightWidth / (depthSelf * _ProjectionParams.z + 3.0);
 
-                //Offset Depth
-                float2 offset = screenPos + normalVS * rimLightWidth;
-                float depthOffset = SampleSceneDepth(offset);
-                depthOffset = LinearEyeDepth(depthOffset, _ZBufferParams);
+                float2 offset;
+                offset.x = width + _ES_RimLightOffset.x * 0.01 + screenPos.x;
+                offset.y = _ES_RimLightOffset.y * 0.01 + screenPos.y;
+
+                float depthOffset = SAMPLE_TEXTURE2D_LOD(_CameraDepthTexture, sampler_CameraDepthTexture, offset, 0).r;
+                depthOffset = Linear01Depth(depthOffset, _ZBufferParams);
 
                 // Depth Diff
                 float depthDiff = depthOffset -depthSelf;
 
-                half rimIntensity = smoothstep(_RimLightThreshold - _RimLightSmoothness,
-                _RimLightThreshold + _RimLightSmoothness, depthDiff);
-
-                return rimIntensity;
+                depthDiff = pow(max(depthDiff, 0.000001), _RimEdge);
+                depthDiff = smoothstep(0.0, 1.0, (depthDiff - 0.82) * 12.5);
+                
+                depthDiff = rimEdgeSoftness < depthDiff ? depthDiff : 0;
+                return depthDiff;
             }
 
             half4 frag(Varyings input, half facing : VFACE) : SV_Target
@@ -562,10 +580,10 @@ Shader "LcL/ToonBody"
                     float specularIntensity = materialLUT2.z;
                     float specularShininess = materialLUT2.x;
                 #else
-                    float3 specularColor = _SpecularColor.rgb;
-                    float specularRoughness = _SpecularRoughness;
-                    float specularIntensity = _SpecularIntensity;
-                    float specularShininess = _SpecularShininess;
+                    float3 specularColor = _SpecularColor0.rgb;
+                    float specularRoughness = _SpecularRoughness0;
+                    float specularIntensity = _SpecularIntensity0;
+                    float specularShininess = _SpecularShininess0;
 
                 #endif
 
@@ -578,8 +596,10 @@ Shader "LcL/ToonBody"
                 // return half4(specular.xxx, 1);
 
                 float invMaskZ = 1 - mask.z;
+                half shadowValue = dot(halfLambert, shadowAO) * shadowAtten;
+                // return half4(specular.xxx, 1);
+                
                 #ifdef _TOON_HAIR
-                    half shadowValue = dot(halfLambert, shadowAO) * shadowAtten;
                     float specularShadow = _SpecularShadowOffset < shadowValue ? 1.0 : _SpecularShadowIntensity;
                     specular = min(specular, 1.0);
                     specular = smoothstep(invMaskZ - specularRoughness, invMaskZ + specularRoughness, specular);
@@ -589,6 +609,7 @@ Shader "LcL/ToonBody"
                 #endif
 
                 float3 specColor = specularColor * specular * specularIntensity;
+
                 // -----------------------------------------
 
 
@@ -602,7 +623,6 @@ Shader "LcL/ToonBody"
                 //-----------------------------------------
                 // return half4(emissionColor, 1);
 
-
                 //Fresnel---------------------------------
                 float fresnel = 1 - abs(NdotV) - _FresnelBSI.x;
                 fresnel = fresnel / _FresnelBSI.y;
@@ -610,8 +630,6 @@ Shader "LcL/ToonBody"
                 half3 fresnelColor = _FresnelColor.xyz * fresnel * _FresnelColorStrength;
                 fresnelColor = max(fresnelColor, 0);
                 //-----------------------------------------
-                // return half4(fresnelColor, 1);
-
 
                 //Blend Color-----------------------------------------
                 #ifdef _TOON_HAIR
@@ -622,6 +640,7 @@ Shader "LcL/ToonBody"
                     //horn
                     float3 color = (emissionColor * rimShadowColor + specColor) * lightColor + fresnelColor;
                     color = _ES_AddColor.xyz * albedo.xyz + color;
+
                 #else
                     //body
                     float3 color = (specColor * albedo.xyz + emissionColor) * lightColor + fresnelColor.xyz;
@@ -633,21 +652,39 @@ Shader "LcL/ToonBody"
                 //Depth Rim Light---------------------------------
                 if (_DEPTH_RIM_LIGHT > 0.5)
                 {
-                    // float rimLightWidth = _RimLightWidth;
-                    float rimLightWidth = _RimLightWidth * lerp(1, mask.x, _RimLightMode);
-
-                    float rimLight = CalculateDepthRimLight(screenUV, inputData.normalWS, input.positionCS.z, rimLightWidth);
-
                     #ifdef _USE_MATERIAL_VALUES_LUT
-                        packuv = float3(rampLevel.x, 3, 0);
+                        packuv = float3(rampLevel.x, 3, 4);
                         materialLUT = LOAD_TEXTURE2D(_MaterialValuesPackLUT, packuv.xy).xyz;
-                        float3 rimColor = materialLUT;
-                    #else
-                        float3 rimColor = _RimLightColor;
-                    #endif
+                        materialLUT2 = LOAD_TEXTURE2D(_MaterialValuesPackLUT, packuv.xz).xyz;
 
-                    rimColor = rimColor * _RimLightIntensity;
-                    color = lerp(color, rimColor, rimLight);
+                        float3 rimColor = materialLUT;
+                        float rimEdgeSoftness = materialLUT2.y;
+                        float rimDark = materialLUT2.z;
+                    #else
+                        float3 rimColor = _RimColor0;
+                        float rimEdgeSoftness = _RimEdgeSoftness0;
+                        float rimDark = _RimDark0;
+                    #endif
+                    
+                    float rimLightWidth = _RimWidth * lerp(1, mask.x, _RimLightMode);
+                    float z = viewDirWS.z * normalWS.x - viewDirWS.x * normalWS.z;
+                    float signNV = z > 0 ? - 1.0 : 1.0;
+                    rimLightWidth = rimLightWidth * 0.0055 * _ES_RimLightWidth * signNV;
+
+                    float rimLight = miHaYoCalculateDepthRimLight(screenUV, rimLightWidth,rimEdgeSoftness);
+                 
+                    rimColor = rimColor * (_ES_RimLightColor.www * _ES_RimLightColor.xyz);
+                    rimColor = rimColor * _ES_RimLightIntensity * 0.5;
+                    rimColor = rimColor * rimLight * _Rimintensity;
+
+                    half rimColorLum = Luminance(rimColor);
+                    half invNdotV = 1 - NdotV;
+                    half lambertMask = (shadowValue * rimDark - rimDark) + 1;
+
+                    float rimMask = rimColorLum * invNdotV * lambertMask;
+                    rimMask = saturate(rimMask);
+                    color = lerp(color, rimColor, rimMask);
+
                 }
                 // ---------------------------------------------------------
 

@@ -9,6 +9,7 @@ public class LcLAssetProcessor : AssetPostprocessor
     private const int MAX_TEXTURE_SIZE_W = 4096;
     private const int MAX_TEXTURE_SIZE = 4096;
     private const int MAX_CUBE_MAP_SIZE = 4096;
+
     void OnPreprocessTexture()
     {
         TextureImporter texImporter = assetImporter as TextureImporter;
@@ -26,26 +27,29 @@ public class LcLAssetProcessor : AssetPostprocessor
         // texImporter.alphaSource = haveAlpha ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
         // var androidSetting = texImporter.GetPlatformTextureSettings("Android");
 
-        if(fileName.Contains("Ramp"))
+        if (fileName.Contains("Ramp"))
         {
             texImporter.wrapMode = TextureWrapMode.Clamp;
             texImporter.sRGBTexture = true;
         }
+
         if (fileName.Contains("LightMap"))
         {
             texImporter.sRGBTexture = false;
         }
+
         if (fileName.Contains("Albedo"))
         {
             texImporter.sRGBTexture = true;
         }
+
         if (fileName.Contains("MaterialValuesPackLUT"))
         {
             texImporter.sRGBTexture = false;
             texImporter.wrapMode = TextureWrapMode.Clamp;
-
+            texImporter.isReadable = true;
         }
-        texImporter.isReadable = false;
+
         texImporter.mipmapEnabled = false;
         texImporter.maxTextureSize = MAX_TEXTURE_SIZE;
         texImporter.textureCompression = TextureImporterCompression.Uncompressed;
