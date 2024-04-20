@@ -106,7 +106,7 @@ Shader "LcL/ToonPlane"
 
             TEXTURECUBE(_AdditionalReflectionCube);
             SAMPLER(sampler_AdditionalReflectionCube);
-
+            
             Varyings vert(Attributes input)
             {
                 Varyings output;

@@ -130,7 +130,7 @@ Material:
     - _EnvironmentReflections: 1
     - _FlowFoldout: 1
     - _FlowFoldout_FoldoutState: 1
-    - _FlowSpeed: 0.05
+    - _FlowSpeed: 0.025
     - _FlowStrength: 0.1
     - _GlobalOneMinusAvatarIntensity: 0
     - _GlobalOneMinusAvatarIntensityEnable: 0
@@ -187,10 +187,10 @@ Material:
     - _StarNoiseTiling: {r: 20, g: 20, b: 0, a: 0}
     - _StarTexUV1Coord: {r: 50, g: 30, b: 0, a: 0}
     - _StarTexUV2Coord: {r: 50, g: 30, b: 0, a: 0}
-    - _Time: {r: 7.58959, g: 151.79175, b: 303.5835, a: 455.37524}
+    - _Time: {r: 9.64189, g: 192.83784, b: 385.6757, a: 578.51355}
     - _TimeTest: {r: 7.58959, g: 151.79175, b: 303.5835, a: 455.37524}
     - _TimeTestTest: {r: 7.58959, g: 151.79175, b: 303.5835, a: 455.37524}
-    - _TintColorTexUV1Coord: {r: 2, g: 2, b: 1.77, a: -0.02}
+    - _TintColorTexUV1Coord: {r: 1.370351, g: 1.370351, b: 1.2963287, a: -0.02}
     - _TintColorTexUV2Coord: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &6180158502173913281

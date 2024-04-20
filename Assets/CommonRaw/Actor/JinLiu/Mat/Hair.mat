@@ -192,13 +192,13 @@ Material:
     - _Specular: 0
     - _SpecularHighlights: 1
     - _SpecularIntensity: 0
-    - _SpecularIntensity0: 1
+    - _SpecularIntensity0: 0.3
     - _SpecularRoughness: 0.1
-    - _SpecularRoughness0: 0.1
+    - _SpecularRoughness0: 0
     - _SpecularShadowIntensity: 0.086
     - _SpecularShadowOffset: 0.8
     - _SpecularShininess: 0
-    - _SpecularShininess0: 10
+    - _SpecularShininess0: 8
     - _Specular_FoldoutState: 1
     - _SrcBlend: 1
     - _Surface: 0

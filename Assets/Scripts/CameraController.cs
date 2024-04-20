@@ -56,6 +56,11 @@ public class CameraController : MonoBehaviour
             return;
         }
 
+        if (UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
         float scrollData = Input.GetAxis("Mouse ScrollWheel");
 
 
