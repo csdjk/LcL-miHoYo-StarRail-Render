@@ -117,6 +117,10 @@ Shader "LcL/ToonBody"
         [FoldoutEnd]_OffsetFactor ("Offset Factor", Range(-10, 10)) = 0
         //    _OffsetUnits ("Offset Units", Range(-10, 10)) = -0.3
 
+
+        _ShowPartID ("ShowPartID", Int) = 0
+        _HideCharaParts ("HideCharaParts", Int) = 0
+        _HideNPCParts ("HideNPCParts", Int) = 0
     }
     SubShader
     {
@@ -133,6 +137,10 @@ Shader "LcL/ToonBody"
             float _EmissionIntensity;
             float _EmissionThreshold;
 
+            int _ShowPartID;
+            int _HideCharaParts;
+            int _HideNPCParts;
+            
             float _Cutoff;
             float _ShadowThreshold;
             float _ShadowSmoothness;
@@ -304,13 +312,34 @@ Shader "LcL/ToonBody"
                     float4 shadowCoord : TEXCOORD7;
                 #endif
             };
-
+            
             Varyings vert(Attributes input)
             {
                 Varyings output;
 
+                // _ShowPartID = 253
+                // _HideCharaParts = 1
+                //隐藏部位 (隐藏), (显示),
+                //color.yz = (0.00784 1.00),   (0.01569,1.00)
+                //u_xlati1  = (2,256) , (4,256)
+                int2 hideMask = int2(input.color.yx * float2(256.0, 256.0));
+                //hideMask  = (0,0) , (4,0)
+                // hideMask.x = 1;
+
+                //    00000010 (2)
+                //  & 11111101 (253)
+                // -----------
+                //    00000000 (hideMask)
+                hideMask = int2(hideMask & _ShowPartID);
+                //hidePart = (true,false)
+                bool2 hidePart = int4(0, 0, 0, 0) < int4(_HideCharaParts, _HideNPCParts, _HideCharaParts, _HideNPCParts).xy;
+
+                hideMask.x = hidePart.x ? hideMask.x : (hidePart.y ? hideMask.y : 1);
+                //--------------
+
                 VertexPositionInputs positionInputs = GetVertexPositionInputs(input.positionOS.xyz);
-                output.positionCS = positionInputs.positionCS;
+                // output.positionCS = positionInputs.positionCS;
+                output.positionCS = hideMask.x > 0 ? positionInputs.positionCS : float4(-99, -99, -99, 1);
                 output.uv.xy = TRANSFORM_TEX(input.uv, _BaseMap);
                 output.uv.zw = input.uv2;
                 output.color = input.color;
@@ -354,10 +383,11 @@ Shader "LcL/ToonBody"
                 return inputData;
             }
 
-            float miHaYoCalculateDepthRimLight(float2 screenPos, float rimLightWidth, float rimEdgeSoftness)
+            float miHaYoCalculateDepthRimLight(float2 screenPos, float rimLightWidth, float rimEdgeSoftness, float depth)
             {
-                float depthSelf = SAMPLE_TEXTURE2D_LOD(_CameraDepthTexture, sampler_CameraDepthTexture, screenPos, 0).r;
-                depthSelf = Linear01Depth(depthSelf, _ZBufferParams);
+                // float depthSelf = SAMPLE_TEXTURE2D_LOD(_CameraDepthTexture, sampler_CameraDepthTexture, screenPos, 0).r;
+                // depthSelf = Linear01Depth(depthSelf, _ZBufferParams);
+                float depthSelf = Linear01Depth(depth, _ZBufferParams);
 
                 float width = rimLightWidth / (depthSelf * _ProjectionParams.z + 3.0);
 
@@ -595,8 +625,8 @@ Shader "LcL/ToonBody"
                 // return half4(specular.xxx, 1);
 
                 float invMaskZ = 1 - mask.z;
-                half shadowValue = dot(halfLambert, shadowAO) * shadowAtten;
-                
+                half shadowValue = halfLambert * shadowAtten;
+
                 #ifdef _TOON_HAIR
                     float specularShadow = _SpecularShadowOffset < shadowValue ? 1.0 : _SpecularShadowIntensity;
                     specular = min(specular, 1.0);
@@ -666,12 +696,15 @@ Shader "LcL/ToonBody"
                     #endif
                     
                     float rimLightWidth = _RimWidth * lerp(1, mask.x, _RimLightMode);
-                    float z = viewDirWS.z * normalWS.x - viewDirWS.x * normalWS.z;
-                    float signNV = z > 0 ? - 1.0 : 1.0;
+                    // float z = viewDirWS.z * normalWS.x - viewDirWS.x * normalWS.z;
+                    float y = cross(viewDirWS, normalWS).y;
+                    float signNV = y > 0 ? - 1.0 : 1.0;
+                    // return y > 0 ? float4(0, 0, 0, 1) : 1.0;
+
                     rimLightWidth = rimLightWidth * 0.0055 * _ES_RimLightWidth * signNV;
 
-                    float rimLight = miHaYoCalculateDepthRimLight(screenUV, rimLightWidth, rimEdgeSoftness);
-                    
+                    float rimLight = miHaYoCalculateDepthRimLight(screenUV, rimLightWidth, rimEdgeSoftness, input.positionCS.z);
+                    // return half4(rimLight.xxx,1);
                     rimColor = rimColor * (_ES_RimLightColor.www * _ES_RimLightColor.xyz);
                     rimColor = rimColor * _ES_RimLightIntensity * 0.5;
                     rimColor = rimColor * rimLight * _Rimintensity;

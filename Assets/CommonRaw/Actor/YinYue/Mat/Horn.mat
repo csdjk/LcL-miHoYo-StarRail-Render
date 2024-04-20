@@ -13,6 +13,7 @@ Material:
   - _TOON_HORN
   - _USE_MATERIAL_VALUES_LUT
   m_InvalidKeywords:
+  - _DEPTH_RIM_LIGHT
   - _ES_LEVEL_ADJUST_ON
   - _USESELFOUTLINE_ON
   m_LightmapFlags: 4
@@ -110,7 +111,7 @@ Material:
     - _CullMode: 2
     - _Cutoff: 0.5
     - _DEPTH_RIM_LIGHT: 1
-    - _DEPTH_RIM_LIGHT_FoldoutState: 0
+    - _DEPTH_RIM_LIGHT_FoldoutState: 1
     - _DIFFUSE_RAMP: 0
     - _DIFFUSE_RAMP_FoldoutState: 1
     - _DetailAlbedoMapScale: 1

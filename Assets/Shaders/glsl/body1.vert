@@ -186,13 +186,17 @@ bool u_xlatb1;
 int u_xlati3;
 bvec2 u_xlatb5;
 void main(){
+    //隐藏和显示模型的掩码计算
     (u_xlat16_0.xy = (in_COLOR0.yx * vec2(256.0, 256.0)));
     (u_xlati1.xy = ivec2(u_xlat16_0.xy));
+    //&位运算 
     (u_xlati1.xy = ivec2(uvec2((uint(u_xlati1.x) & uint(_ShowPartID)), (uint(u_xlati1.y) & uint(_ShowPartID)))));
     (u_xlatb5.xy = lessThan(ivec4(0, 0, 0, 0), ivec4(_HideCharaParts, _HideNPCParts, _HideCharaParts, _HideNPCParts)).xy);
     (u_xlati3 = ((u_xlatb5.y) ? (u_xlati1.y) : (1)));
     (u_xlati1.x = ((u_xlatb5.x) ? (u_xlati1.x) : (u_xlati3)));
     (u_xlatb1 = (0 < u_xlati1.x));
+    //
+
     (u_xlat0 = (in_POSITION0.yyyy * hlslcc_mtx4x4unity_MatrixMVP[1]));
     (u_xlat0 = ((hlslcc_mtx4x4unity_MatrixMVP[0] * in_POSITION0.xxxx) + u_xlat0));
     (u_xlat0 = ((hlslcc_mtx4x4unity_MatrixMVP[2] * in_POSITION0.zzzz) + u_xlat0));

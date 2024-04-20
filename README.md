@@ -20,6 +20,8 @@
 
 ### VertexColor
 
+![1713601377231](image/README/1713601377231.png)
+
 ### LightMap
 
 ![1712402086120](image/README/1712402086120.png)
@@ -27,7 +29,7 @@
 |                       R                       | G                                                             |                       B                       | A                                                     |
 | :--------------------------------------------: | ------------------------------------------------------------- | :--------------------------------------------: | ----------------------------------------------------- |
 | ![1712402452750](image/README/1712402452750.png) | ![1712402524278](image/README/1712402524278.png)                | ![1712402556644](image/README/1712402556644.png) | ![1712402576458](image/README/1712402576458.png)        |
-|               控制RimLightWidth               | 明暗阈值，类似AO，最终用于:<br />dot(halfLambert.xx, mask.yy) |                  控制高光强度                  | 不同灰度区分不同部位，<br />进行Ramp的采样，共8个色阶 |
+|               控制RimLightWidth               | 明暗阈值，类似AO，最终用于:<br />dot(halfLambert.xx, mask.yy) |                 高光阈值,或者说范围                  | 不同灰度区分不同部位，<br />进行Ramp的采样，共8个色阶 |
 
 ### MaterialValuesPackLUT
 
@@ -58,18 +60,7 @@ Ramp Texture，就是用LightMap.a 去区分采样。
 
 ### FaceMap
 
-R: Eye Mask
-![1712409895391](image/README/1712409895391.png)
-
-G: 暂时不知
-![1712409736586](image/README/1712409736586.png)
-
-B: 鼻线
-![1712410106246](image/README/1712410106246.png)
-
-A: Face Shadow SDF Texture
-
-![1712410251059](image/README/1712410251059.png)
+![1713586727255](image/README/1713586727255.png)
 
 ## 二：渲染还原
 
@@ -83,10 +74,17 @@ A: Face Shadow SDF Texture
 
 首先看看Vertex Shader编译后的GLSL代码：
 
-![1712457306417](image/README/1712457306417.png)
+![1713601658723](image/README/1713601658723.png)
 
 比较简单，都是一些常规的计算，如：uv、positionWS、normalWS等。
-至于如何看出来的？根据变量名和计算方式猜，如果不确定自己猜得对不对，可以手动写个简单的Shader，然后在Unity里手动编译成GLSL，验证一下。后面分析Fragment Shader时候会经常用到，虽然比较麻烦费精力但是熟悉后就很容易看出来某段GLSL代码是通过什么函数编译成的。（有点费眼睛！）
+其中有一个比较Trick的地方（红框区域），通过顶点色的xy通道与_ShowPartID进行&位运算，计算出隐藏和显示部位的mask，判断是否隐藏。
+说实话这里的trick真的很nice，通过这种方式控制就不用拆分模型，也不用通过alpha或者clip，避免了打断了earlyZ。缺点就是难理解，还有给美术写一套工具去绘制顶点色。
+
+饮月模型不太容易看出来区别，关闭了该功能的，我也是后面用黄泉模型做测试的时候才发现这个问题。
+![1713602844505](image/README/1713602844505.png)
+
+
+至于如何通过GLSL看出来的？根据变量名和计算方式猜，如果不确定自己猜得对不对，可以手动写个简单的Shader，然后在Unity里手动编译成GLSL，验证一下。后面分析Fragment Shader时候会经常用到，虽然比较麻烦费精力但是熟悉后就很容易看出来某段GLSL代码是通过什么函数编译成的。（有点费眼睛！）
 
 ![1712457486913](image/README/1712457486913.png)
 
@@ -242,21 +240,32 @@ fresnelColor = max(fresnelColor, 0);
 
 #### Depth Rim Light
 
-基于深度偏移的边缘光，这部分代码有点多，这里就懒得去分析还原了，直接按照我自己的理解去计算一下，带入_MaterialValuesPackLUT的值即可，也就是采样结果作为RimLightColor。
+原理可以参考这篇文章：[【JTRP】屏幕空间深度边缘光 Screen Space Depth Rimlight - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/139290492)
 
-关于这块的原理可以参考这篇文章：[【JTRP】屏幕空间深度边缘光 Screen Space Depth Rimlight - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/139290492)
+基于深度偏移的屏幕边缘光，原理比较简单，就是屏幕坐标沿着某一方向偏移，然后采样深度图，与当前像素深度做差值，在一定阈值范围内即为边缘光。
+网上很多各式各样的教程，原理都差不多，主要区别在于屏幕坐标沿着什么方向偏移，以及是对视图空间深度(eyeDepth)做差值还是对01线性深度(01Depth)做差值。
+
+![1713594976861](image/README/1713594976861.png)
+
+崩铁的边缘光主要关键点：
+
+- 通过mask.x控制Rim Light Width（偏移距离）。
+- 通过cross(viewDirWS, normalWS).y控制屏幕坐标x偏移方向。
+- 通过`Width / (depthSelf * _ProjectionParams.z + 3.0);`矫正边缘光宽度。
+- 对01Depth做差值，并且通过smoothstep平滑计算出rimMask。
+- 采样_MaterialValuesPackLUT贴图，获取RimColor、RimEdgeSoftness、RimDark。
+- 最后通过`(1 - NdotV) * Luminance(rimColor) * ((shadowValue * rimDark - rimDark) + 1)`计算出rimMask。
 
 
-![1713339466241](image/README/1713339466241.png)
-
-崩铁里对计算出来的RimLight做了一些处理，乘上了RimColor的灰度值、invNdotV以及halfLambert。
-作为rimMask，插值color与rimColor。
-
-其中shadowValue就是上面的`dot(halfLambert, shadowAO)`，_RimDark0控制暗部强度。
-
+其中shadowValue就是上面的`dot(halfLambert, shadowAO)`，rimDark控制暗部强度。
 总的来说就是边缘光也会受光照、视角、mask.y因素共同影响。
 
+这里我做了一个优化，崩铁里采样了两次深度图，其实是没必要的，获取自身深度可以直接从`input.positionCS.z`获取，而且这个也是经过透视矫正了的。减少一次深度图采样。
+
 其实Rim Light的细节总的来说不止上面提到的这些，其中还计算了另一种类型的RimLight，通过_RimType0去插值。但是展示界面没有该效果，就没深究了。
+
+![1713593543813](image/README/1713593543813.png)
+
 
 #### 渐变
 
@@ -405,7 +414,9 @@ Shader里的话可以直接调用URP内置的方法：`ApplyLut2D`。原理就�
 
 至此终于结束了，眼睛都花了。
 
-
+![1713603415277](image/README/1713603415277.png)
+![1713603429029](image/README/1713603429029.png)
+![1713603436186](image/README/1713603436186.png)
 
 ## 参考链接
 

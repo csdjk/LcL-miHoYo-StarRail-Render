@@ -358,8 +358,6 @@ void main(){
     (u_xlat4.xyz = (u_xlat2.xyz + (-_WorldSpaceCameraPos.xyz)));
     // vs_TEXCOORD6 = positionWS
    (vs_TEXCOORD6.xyz = u_xlat2.xyz);
-   
-
 
     //_OutlineExtdStart = 6.52 , _OutlineExtdMax = 18.16
     //view length

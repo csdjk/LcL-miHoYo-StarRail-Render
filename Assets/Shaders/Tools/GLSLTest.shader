@@ -218,7 +218,11 @@ Shader "LcL/GLSLTest"
                 // color.g = sign(input.bitangentWS.g);
 
 
-                color.rgb = reflect(input.tangentWS, input.bitangentWS);
+                // color.rgb = reflect(input.tangentWS, input.bitangentWS);
+
+                float z = cross(input.tangentWS,input.bitangentWS).y;
+                color.r = sign(z);
+
 
                 return color;
             }

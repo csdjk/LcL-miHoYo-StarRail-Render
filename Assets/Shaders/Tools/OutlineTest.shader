@@ -16,6 +16,10 @@ Shader "LcL/OutlineTest"
         [ShowIf(_TOON_HAIR, 0)]_ES_OutLineLightedVal ("OutLineLightedVal", Range(0, 1)) = 0
         [ShowIf(_TOON_HAIR, 0)]_ES_OutLineDarkenVal ("OutLineDarkenVal", Range(0, 1)) = 0.0
         [FoldoutEnd]_OffsetFactor ("Offset Factor", Range(-10, 10)) = -0.3
+
+        _ShowPartID ("ShowPartID", Int) = 0
+        _HideCharaParts ("HideCharaParts", Int) = 0
+        _HideNPCParts ("HideNPCParts", Int) = 0
     }
     SubShader
     {
@@ -37,6 +41,10 @@ Shader "LcL/OutlineTest"
             float _OutlineColorIntensity;
             float _ES_OutLineDarkenVal;
             float _ES_OutLineLightedVal;
+
+            int _ShowPartID;
+            int _HideCharaParts;
+            int _HideNPCParts;
         CBUFFER_END
         ENDHLSL
 

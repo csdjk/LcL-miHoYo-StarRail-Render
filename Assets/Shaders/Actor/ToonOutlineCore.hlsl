@@ -26,7 +26,12 @@ struct Varyings
 Varyings ToonOutlineVertex(Attributes input)
 {
     Varyings output;
-
+    //隐藏部位
+    int2 hideMask = int2(input.color.yx * float2(256.0, 256.0));
+    hideMask = int2(hideMask & _ShowPartID);
+    bool2 hidePart = int4(0, 0, 0, 0) < int4(_HideCharaParts, _HideNPCParts, _HideCharaParts, _HideNPCParts).xy;
+    hideMask.x = hidePart.x ? hideMask.x : (hidePart.y ? hideMask.y : 1);
+    
     if (_UseSelfOutline == 1)
     {
         // VertexPositionInputs positionInputs = GetVertexPositionInputs(input.positionOS.xyz);
@@ -74,6 +79,7 @@ Varyings ToonOutlineVertex(Attributes input)
         viewNormal = viewNormal * offset.xxx + float3(positionVS.xy, offsetZ);
         output.positionCS = TransformWViewToHClip(viewNormal);
     }
+    output.positionCS = hideMask.x > 0 ? output.positionCS : float4(-99, -99, -99, 1);
 
 
     output.uv = input.uv;

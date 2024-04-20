@@ -143,10 +143,12 @@ Material:
     - _GlossyReflections: 1
     - _HeightLerp: 0
     - _HeightLerp_FoldoutState: 1
+    - _HideCharaParts: 1
+    - _HideNPCParts: 0
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
-    - _OffsetFactor: 0
+    - _OffsetFactor: 1
     - _OutlineColorIntensity: 0
     - _OutlineExtdMax: 18.16
     - _OutlineExtdStart: 6.52
@@ -175,6 +177,7 @@ Material:
     - _RimWidth: 3
     - _Rimintensity: 1
     - _ShadowRamp: 1
+    - _ShowPartID: 253
     - _Smoothness: 0
     - _SmoothnessTextureChannel: 0
     - _Specular: 0
