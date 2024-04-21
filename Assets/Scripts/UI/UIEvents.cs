@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using GameOldBoy.Rendering;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -8,11 +9,13 @@ using UnityEngine.UI;
 
 public class UIEvents : MonoBehaviour
 {
+
     public Light directionalLight;
     public TMP_Text text;
+    public TAAComponent taaComponent;
+    public AudioSource music;
     private void OnEnable()
     {
-
     }
 
     /// <summary>
@@ -39,5 +42,17 @@ public class UIEvents : MonoBehaviour
         var m_Bloom = stack?.GetComponent<Bloom>();
         m_Bloom.intensity.value = value ? 1 : 0;
         // m_Bloom.active = value;
+    }
+
+
+    public void OnTaaSwitch(bool value)
+    {
+        taaComponent.Enabled = value;
+    }
+
+
+    public void OnMusicSwitch(bool value)
+    {
+        music.mute = !value;
     }
 }

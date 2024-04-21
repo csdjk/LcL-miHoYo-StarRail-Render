@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Toon/Toon.unity
     guid: d2a1ede08fe4bc148bfe6a8c10176523
   - enabled: 1
-    path: Assets/Scenes/Test.unity
+    path: Assets/Scenes/Test/Test.unity
     guid: c6c406e0c222d354ca655c2db7bca680
   m_configObjects: {}
