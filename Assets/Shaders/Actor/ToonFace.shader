@@ -61,11 +61,10 @@ Shader "LcL/ToonFace"
 
 
         [Foldout]_TOON_OUT_LINE ("Outline", float) = 1
-        [Toggle()] _UseSelfOutline ("UseSelfOutline", float) = 1
+        [Toggle()] _UseSelfOutline ("UseSelfOutline", float) = 0
         _OutlineColor0 ("Outline Color", Color) = (0, 0, 0, 0)
-        _OutlineWidth ("Outline Width", Range(0, 0.2)) = 0.01
-     
-        _OutlineScale ("Outline Scale", Range(0, 1)) = 0.015
+        _OutlineWidth ("Outline Width", Range(0, 5)) = 2
+        _OutlineScale ("Outline Scale", Range(0, 1)) = 1
         _OutlineOffset ("Outline Offset", Range(0, 1)) = 0
         _OutlineExtdStart ("Outline Extd Start", Range(0, 10)) = 6.52
         _OutlineExtdMax ("Outline Extd Max", Range(0, 30)) = 18.16

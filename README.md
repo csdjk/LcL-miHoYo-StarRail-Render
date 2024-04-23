@@ -6,15 +6,10 @@
 
 > 过程中使用到的模型、贴图均来自miHoYo，个人仅用作学习使用。
 
-简单复刻一下"崩坏-星穹铁道"的角色渲染。
+简单复刻一下"崩坏-星穹铁道"的角色渲染。这里就用饮月君的模型吧。
 
-**（注意不要暴露UID）**
-
-这里就用饮月君的模型吧。
-
-## 最终效果
-
-直接先看看最终效果：
+先看看最终效果：
+![1713767326889](image/README/1713767326889.png)
 
 ## 一：模型贴图分析
 
@@ -29,7 +24,7 @@
 |                       R                       | G                                                             |                       B                       | A                                                     |
 | :--------------------------------------------: | ------------------------------------------------------------- | :--------------------------------------------: | ----------------------------------------------------- |
 | ![1712402452750](image/README/1712402452750.png) | ![1712402524278](image/README/1712402524278.png)                | ![1712402556644](image/README/1712402556644.png) | ![1712402576458](image/README/1712402576458.png)        |
-|               控制RimLightWidth               | 明暗阈值，类似AO，最终用于:<br />dot(halfLambert.xx, mask.yy) |                 高光阈值,或者说范围                  | 不同灰度区分不同部位，<br />进行Ramp的采样，共8个色阶 |
+|               控制RimLightWidth               | 明暗阈值，类似AO，最终用于:<br />dot(halfLambert.xx, mask.yy) |              高光阈值,或者说范围              | 不同灰度区分不同部位，<br />进行Ramp的采样，共8个色阶 |
 
 ### MaterialValuesPackLUT
 
@@ -82,7 +77,6 @@ Ramp Texture，就是用LightMap.a 去区分采样。
 
 饮月模型不太容易看出来区别，关闭了该功能的，我也是后面用黄泉模型做测试的时候才发现这个问题。
 ![1713602844505](image/README/1713602844505.png)
-
 
 至于如何通过GLSL看出来的？根据变量名和计算方式猜，如果不确定自己猜得对不对，可以手动写个简单的Shader，然后在Unity里手动编译成GLSL，验证一下。后面分析Fragment Shader时候会经常用到，虽然比较麻烦费精力但是熟悉后就很容易看出来某段GLSL代码是通过什么函数编译成的。（有点费眼睛！）
 
@@ -251,21 +245,19 @@ fresnelColor = max(fresnelColor, 0);
 
 - 通过mask.x控制Rim Light Width（偏移距离）。
 - 通过cross(viewDirWS, normalWS).y控制屏幕坐标x偏移方向。
-- 通过`Width / (depthSelf * _ProjectionParams.z + 3.0);`矫正边缘光宽度。
+- 通过 `Width / (depthSelf * _ProjectionParams.z + 3.0);`矫正边缘光宽度。
 - 对01Depth做差值，并且通过smoothstep平滑计算出rimMask。
 - 采样_MaterialValuesPackLUT贴图，获取RimColor、RimEdgeSoftness、RimDark。
-- 最后通过`(1 - NdotV) * Luminance(rimColor) * ((shadowValue * rimDark - rimDark) + 1)`计算出rimMask。
+- 最后通过 `(1 - NdotV) * Luminance(rimColor) * ((shadowValue * rimDark - rimDark) + 1)`计算出rimMask。
 
-
-其中shadowValue就是上面的`dot(halfLambert, shadowAO)`，rimDark控制暗部强度。
+其中shadowValue就是上面的 `dot(halfLambert, shadowAO)`，rimDark控制暗部强度。
 总的来说就是边缘光也会受光照、视角、mask.y因素共同影响。
 
-这里我做了一个优化，崩铁里采样了两次深度图，其实是没必要的，获取自身深度可以直接从`input.positionCS.z`获取，而且这个也是经过透视矫正了的。减少一次深度图采样。
+这里我做了一个优化，崩铁里采样了两次深度图，其实是没必要的，获取自身深度可以直接从 `input.positionCS.z`获取，而且这个也是经过透视矫正了的。减少一次深度图采样。
 
 其实Rim Light的细节总的来说不止上面提到的这些，其中还计算了另一种类型的RimLight，通过_RimType0去插值。但是展示界面没有该效果，就没深究了。
 
 ![1713593543813](image/README/1713593543813.png)
-
 
 #### 渐变
 
@@ -295,7 +287,6 @@ _CharaWorldSpaceOffset控制世界空间下的偏移量，_ES_HeightLerpTop和_E
 ![1713152739964](image/README/1713152739964.png)
 
 Outline的Color计算，通过NdotL区分了暗部与亮部。
-
 
 #### 披风、头发、角
 
@@ -370,11 +361,9 @@ noseLineMask:
 
 至于其他细节，比如地面上的光圈、背后的烟雾、光晕特效都比较简单了，就细说了。
 
-
 效果如下：
 
 ![1712651062198](image/README/1712651062198.png)
-
 
 ### 后处理
 
@@ -400,7 +389,6 @@ noseLineMask:
 ![1712652870627](image/README/1712652870627.png)
 ![1712652927772](image/README/1712652927772.png)
 
-
 #### ColorGrading
 
 终于到了最后的阶段，最后一个Pass主要的计算是：合成Bloom、LensFlare、LightenTex以及计算Vignette、ColorGrading。
@@ -409,6 +397,7 @@ noseLineMask:
 ColorGrading采用的是Lut查找表的方式，这里我们就直接用"崩铁"调好的LutTexture即可。
 Shader里的话可以直接调用URP内置的方法：`ApplyLut2D`。原理就不解释了，不然就太长了。
 
+![1713769760356](image/README/1713769760356.png)
 
 最后还有一步计算就是把线性空间转换到SRGB：`LinearToSRGB(color);`
 

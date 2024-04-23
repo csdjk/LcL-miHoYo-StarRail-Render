@@ -103,20 +103,18 @@ Shader "LcL/ToonBody"
         _CustomMainLightDir ("Custom Main Light Dir", Vector) = (0, 0, 0, 0)
 
         [Foldout]_TOON_OUT_LINE ("Outline", float) = 1
-        [Toggle()] _UseSelfOutline ("UseSelfOutline", float) = 1
+        [Toggle()] _UseSelfOutline ("UseSelfOutline", float) = 0
         _OutlineColor0 ("Outline Color", Color) = (0, 0, 0, 0)
-        _OutlineWidth ("Outline Width", Range(0, 0.2)) = 0.015
+        _OutlineWidth ("Outline Width", Range(0, 5)) = 2
         _OutlineColorIntensity ("Outline Color Intensity", Range(0, 1)) = 0.0
         [ShowIf(_TOON_HAIR, 0)]_ES_OutLineLightedVal ("OutLineLightedVal", Range(0, 1)) = 0
         [ShowIf(_TOON_HAIR, 0)]_ES_OutLineDarkenVal ("OutLineDarkenVal", Range(0, 1)) = 0.0
         
-        _OutlineScale ("Outline Scale", Range(0, 1)) = 0.015
+        _OutlineScale ("Outline Scale", Range(0, 1)) = 1
         _OutlineOffset ("Outline Offset", Range(0, 1)) = 0
         _OutlineExtdStart ("Outline Extd Start", Range(0, 10)) = 6.52
         _OutlineExtdMax ("Outline Extd Max", Range(0, 30)) = 18.16
         [FoldoutEnd]_OffsetFactor ("Offset Factor", Range(-10, 10)) = 0
-        //    _OffsetUnits ("Offset Units", Range(-10, 10)) = -0.3
-
 
         _ShowPartID ("ShowPartID", Int) = 0
         _HideCharaParts ("HideCharaParts", Int) = 0

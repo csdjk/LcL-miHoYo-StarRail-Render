@@ -1699,7 +1699,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8218472724124828172, guid: dabad0e1c93878c4b8ddf9f124701e6f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8738726873548380342, guid: dabad0e1c93878c4b8ddf9f124701e6f, type: 3}
       propertyPath: m_RootOrder
@@ -1773,7 +1773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 997437898147339779, guid: 5a2bdce4ffd13f14bac2f14b22da2811, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4517676501753974921, guid: 5a2bdce4ffd13f14bac2f14b22da2811, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -3775,7 +3775,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -202.42944, y: -239.93575}
+  m_AnchoredPosition: {x: -202.42969, y: -239.93579}
   m_SizeDelta: {x: 404.8589, y: 479.8715}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1656401392
