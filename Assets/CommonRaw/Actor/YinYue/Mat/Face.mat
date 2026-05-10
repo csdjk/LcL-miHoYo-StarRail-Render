@@ -25,7 +25,6 @@ Material:
   m_ValidKeywords: []
   m_InvalidKeywords:
   - _ES_LEVEL_ADJUST_ON
-  - _USESELFOUTLINE_ON
   - _USE_MATERIAL_VALUES_LUT
   - _UseUVChannel2
   m_LightmapFlags: 4
@@ -186,8 +185,8 @@ Material:
     - _OutlineExtdMax: 18.16
     - _OutlineExtdStart: 6.52
     - _OutlineOffset: 0
-    - _OutlineScale: 0.039
-    - _OutlineWidth: 0.0129
+    - _OutlineScale: 1
+    - _OutlineWidth: 2
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _RampLevel: 8
@@ -230,7 +229,7 @@ Material:
     - _Test2: 0.5
     - _USE_MATERIAL_VALUES_LUT: 1
     - _USE_MATERIAL_VALUES_LUT_FoldoutState: 1
-    - _UseSelfOutline: 1
+    - _UseSelfOutline: 0
     - _UseSpecialEye: 0
     - _UseUVChannel2: 1
     - _WorkflowMode: 1

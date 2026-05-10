@@ -29,7 +29,6 @@ Material:
   - _DEPTH_RIM_LIGHT
   - _ES_LEVEL_ADJUST_ON
   - _SHOWVALUE_TEXTURE_R
-  - _USESELFOUTLINE_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -167,6 +166,8 @@ Material:
     - _GlossyReflections: 0
     - _HeightLerp: 0
     - _HeightLerp_FoldoutState: 1
+    - _HideCharaParts: 0
+    - _HideNPCParts: 0
     - _Invert: 0
     - _Metallic: 0
     - _OcclusionStrength: 1
@@ -176,8 +177,8 @@ Material:
     - _OutlineExtdMax: 18
     - _OutlineExtdStart: 6.52
     - _OutlineOffset: 0
-    - _OutlineScale: 0.015
-    - _OutlineWidth: 0.006
+    - _OutlineScale: 1
+    - _OutlineWidth: 1.5
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _RampLevel: 8
@@ -206,6 +207,7 @@ Material:
     - _SelfShadow: 0
     - _SelfShadow_FoldoutState: 1
     - _ShadowRamp: 1
+    - _ShowPartID: 0
     - _ShowValue: 1
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
@@ -231,7 +233,7 @@ Material:
     - _Test1: 0.5
     - _USE_MATERIAL_VALUES_LUT: 0
     - _USE_MATERIAL_VALUES_LUT_FoldoutState: 1
-    - _UseSelfOutline: 1
+    - _UseSelfOutline: 0
     - _WorkflowMode: 1
     - _ZTestMode: 4
     - _ZWrite: 1
